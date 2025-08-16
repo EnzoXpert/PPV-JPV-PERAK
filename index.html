@@ -1852,9 +1852,9 @@
                 // Play spin sound
                 AudioManager.play('spin');
 
-                // Animate wheel spinning
-                const spinDuration = CONFIG.ANIMATION_DURATION.wheel;
-                const totalRotation = (Math.random() * 8 + 10) * 2 * Math.PI; // 10-18 full rotations
+                // Extended and more suspenseful wheel spinning
+                const spinDuration = 8000; // Increased from 4000ms to 8000ms (8 seconds)
+                const totalRotation = (Math.random() * 12 + 15) * 2 * Math.PI; // More rotations (15-27 full rotations)
                 const startTime = Date.now();
                 const startRotation = this.rotation;
 
@@ -1862,10 +1862,39 @@
                     const elapsed = Date.now() - startTime;
                     const progress = Math.min(elapsed / spinDuration, 1);
 
-                    // Easing function for realistic deceleration
-                    const easeOut = 1 - Math.pow(1 - progress, 3);
+                    // Enhanced easing function for more dramatic deceleration
+                    let easeOut;
+                    if (progress < 0.7) {
+                        // Fast spinning phase
+                        easeOut = progress * 1.2;
+                    } else if (progress < 0.9) {
+                        // Medium deceleration
+                        easeOut = 0.84 + (progress - 0.7) * 0.6;
+                    } else {
+                        // Very slow final phase for suspense
+                        const finalPhase = (progress - 0.9) / 0.1;
+                        easeOut = 0.96 + finalPhase * 0.04 * (1 - Math.pow(1 - finalPhase, 4));
+                    }
+
                     this.rotation = startRotation + totalRotation * easeOut;
                     this.draw();
+
+                    // Update spinning indicator with suspense messages
+                    if (progress > 0.8) {
+                        indicator.innerHTML = `
+                            <div class="loading" style="margin: 0 auto var(--space-4);"></div>
+                            <p class="text-accent" style="font-size: 1.2rem; font-weight: 600; animation: pulse 1s infinite;">
+                                🍓 Hampir... Siapa yang bertuah? 🤔
+                            </p>
+                        `;
+                    } else if (progress > 0.6) {
+                        indicator.innerHTML = `
+                            <div class="loading" style="margin: 0 auto var(--space-4);"></div>
+                            <p class="text-accent" style="font-size: 1.2rem; font-weight: 600;">
+                                🎰 Roda semakin perlahan... 🍓
+                            </p>
+                        `;
+                    }
 
                     if (progress < 1) {
                         requestAnimationFrame(animateSpin);
@@ -1889,34 +1918,130 @@
                 const winner = AppState.participants[winnerIndex];
                 const category = DOM.select('#prizeCategory').value;
 
-                // Play win sound
-                AudioManager.play('win');
-
-                // Add to winners
-                AppState.winners.push({
-                    name: winner,
-                    category: category,
-                    time: new Date().toISOString()
-                });
-
-                // Remove from participants
-                AppState.participants.splice(winnerIndex, 1);
-
-                // Show winner
-                ModalSystem.showWinner(winner, category);
-
-                // Reset UI
-                AppState.spinning = false;
-                const spinButton = DOM.select('#spinButton');
+                // Dramatic pause with suspense countdown
                 const indicator = DOM.select('#spinningIndicator');
+                indicator.innerHTML = `
+                    <div style="text-align: center;">
+                        <div style="font-size: 4rem; margin-bottom: var(--space-4); animation: pulse 2s infinite;">🥁</div>
+                        <p class="text-accent" style="font-size: 1.4rem; font-weight: 700; animation: heartbeat 1.5s infinite;">
+                            Detik-detik mendebarkan...
+                        </p>
+                        <div id="suspenseCounter" style="font-size: 3rem; font-weight: 900; color: var(--accent-400); margin-top: var(--space-4);">3</div>
+                    </div>
+                `;
 
-                spinButton.disabled = false;
-                spinButton.innerHTML = '🎰 PUTAR RODA BERTUAH! 🍓';
-                indicator.style.display = 'none';
+                // Add heartbeat animation
+                const style = document.createElement('style');
+                style.textContent = `
+                    @keyframes heartbeat {
+                        0%, 100% { transform: scale(1); }
+                        50% { transform: scale(1.05); }
+                    }
+                    @keyframes pulse {
+                        0%, 100% { opacity: 1; }
+                        50% { opacity: 0.7; }
+                    }
+                `;
+                document.head.appendChild(style);
 
-                // Update state
-                StateManager.updateUI();
-                StateManager.save();
+                // Suspense countdown
+                let countdown = 3;
+                const countdownInterval = setInterval(() => {
+                    countdown--;
+                    const counter = DOM.select('#suspenseCounter');
+                    if (counter) {
+                        if (countdown > 0) {
+                            counter.textContent = countdown;
+                            counter.style.animation = 'none';
+                            counter.offsetHeight; // Trigger reflow
+                            counter.style.animation = 'pulse 0.8s ease-in-out';
+                        } else {
+                            counter.textContent = '🍓';
+                            counter.style.fontSize = '5rem';
+                            counter.style.animation = 'heartbeat 0.5s ease-in-out 3';
+                        }
+                    }
+                }, 1000);
+
+                // Show winner after suspense countdown
+                setTimeout(() => {
+                    clearInterval(countdownInterval);
+                    
+                    // Enhanced winner reveal
+                    indicator.innerHTML = `
+                        <div style="text-align: center; animation: fadeIn 2s ease-out;">
+                            <div style="font-size: 6rem; margin-bottom: var(--space-6); animation: bounceIn 1.5s ease-out;">🎉</div>
+                            <p class="text-accent" style="font-size: 1.8rem; font-weight: 800; margin-bottom: var(--space-4);">
+                                PEMENANG BERTUAH ADALAH...
+                            </p>
+                            <div style="background: linear-gradient(135deg, var(--primary-400), var(--accent-400)); 
+                                        padding: var(--space-6); border-radius: var(--radius-2xl); 
+                                        font-size: 2.5rem; font-weight: 900; color: white; 
+                                        text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+                                        animation: winnerGlow 2s ease-in-out infinite alternate;
+                                        transform: scale(0);
+                                        animation: scaleIn 2s ease-out forwards;">
+                                🍓 ${winner} 🍓
+                            </div>
+                        </div>
+                    `;
+
+                    // Add new animations
+                    const additionalStyle = document.createElement('style');
+                    additionalStyle.textContent = `
+                        @keyframes bounceIn {
+                            0% { transform: scale(0.3); opacity: 0; }
+                            50% { transform: scale(1.05); opacity: 1; }
+                            70% { transform: scale(0.9); }
+                            100% { transform: scale(1); }
+                        }
+                        @keyframes scaleIn {
+                            0% { transform: scale(0); opacity: 0; }
+                            60% { transform: scale(1.1); opacity: 1; }
+                            100% { transform: scale(1); opacity: 1; }
+                        }
+                        @keyframes winnerGlow {
+                            0% { box-shadow: 0 0 20px rgba(255, 215, 0, 0.5); }
+                            100% { box-shadow: 0 0 40px rgba(255, 215, 0, 0.8), 0 0 60px rgba(255, 215, 0, 0.3); }
+                        }
+                    `;
+                    document.head.appendChild(additionalStyle);
+
+                    // Play win sound after revealing winner
+                    setTimeout(() => {
+                        AudioManager.play('win');
+                        AnimationSystem.createConfetti();
+                    }, 1500);
+
+                    // Show modal after winner reveal animation
+                    setTimeout(() => {
+                        // Add to winners
+                        AppState.winners.push({
+                            name: winner,
+                            category: category,
+                            time: new Date().toISOString()
+                        });
+
+                        // Remove from participants
+                        AppState.participants.splice(winnerIndex, 1);
+
+                        // Show winner modal
+                        ModalSystem.showWinner(winner, category);
+
+                        // Reset UI
+                        AppState.spinning = false;
+                        const spinButton = DOM.select('#spinButton');
+
+                        spinButton.disabled = false;
+                        spinButton.innerHTML = '🎰 PUTAR RODA BERTUAH! 🍓';
+                        indicator.style.display = 'none';
+
+                        // Update state
+                        StateManager.updateUI();
+                        StateManager.save();
+                    }, 4000);
+
+                }, 4000); // 4 seconds for countdown + reveal
             }
         };
 
