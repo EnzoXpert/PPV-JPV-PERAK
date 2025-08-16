@@ -1004,7 +1004,6 @@
             <div class="nav-buttons">
                 <button class="btn btn-ghost" onclick="showPage('intro')">🏠 Utama</button>
                 <button class="btn btn-ghost" onclick="showPage('agenda')">📅 Agenda</button>
-                <button class="btn btn-green" onclick="openRegistrationForm()">📝 Daftar</button>
                 <button class="btn" onclick="showAdminLoginModal()">🔐 Admin</button>
             </div>
         </div>
@@ -1075,10 +1074,8 @@
                 
                 <div style="height:30px;"></div>
                 <div class="btn-grid">
-                    <button onclick="showPage('wheelPage')" class="btn btn-gold">🎰 Mula Lucky Draw</button>
-                    <button onclick="showPage('attendees')" class="btn">👥 Urus Peserta</button>
-                    <button onclick="showPage('winners')" class="btn btn-green">🏆 Lihat Pemenang</button>
-                    <button onclick="loadSampleData()" class="btn btn-ghost">📝 Data Contoh</button>
+                    <button onclick="openRegistrationForm()" class="btn btn-gold">📝 Daftar Peserta</button>
+                    <button onclick="showPage('agenda')" class="btn btn-green">📅 Lihat Agenda</button>
                 </div>
             </div>
         </div>
@@ -1151,10 +1148,42 @@
                 <h2 style="margin-top:0; font-family:'Playfair Display', serif; color:var(--strawberry);">🍓 Panel Admin 🍓</h2>
                 <div class="strawberry-divider">🍓 🍓 🍓</div>
                 <p style="color:var(--cream);">Selamat datang ke panel admin strawberry premium!</p>
+                
+                <!-- Main Admin Functions -->
                 <div class="btn-grid">
-                    <button class="btn btn-gold" onclick="showPage('attendees')">👥 Urus Peserta</button>
-                    <button class="btn btn-green" onclick="showPage('wheelPage')">🎰 Lucky Draw</button>
+                    <button class="btn btn-gold" onclick="showPage('wheelPage')">🎰 Lucky Draw</button>
+                    <button class="btn btn-green" onclick="showPage('attendees')">👥 Urus Peserta</button>
+                    <button class="btn" onclick="loadSampleData()">📝 Data Contoh</button>
                     <button class="btn btn-ghost" onclick="showPage('winners')">🏆 Lihat Pemenang</button>
+                </div>
+
+                <!-- Registration Section -->
+                <div class="panel" style="background:var(--glass); border:2px solid var(--green-leaf); margin-top: 2rem; padding: 2rem;">
+                    <h3 style="color:var(--green-leaf); margin-top:0;">📝 Pendaftaran Peserta</h3>
+                    <div class="strawberry-divider">🍓 🍓 🍓</div>
+                    
+                    <div style="display: flex; flex-direction: column; align-items: center; gap: 1.5rem;">
+                        <!-- Registration Button -->
+                        <button class="btn btn-green" onclick="openRegistrationForm()" style="font-size: 1.2rem; padding: 1.5rem 2rem;">
+                            📝 Daftar Peserta Baru
+                        </button>
+                        
+                        <!-- QR Code for Registration -->
+                        <div style="text-align: center;">
+                            <p style="color: var(--cream); margin-bottom: 1rem; font-weight: 600;">
+                                🍓 Atau Imbas QR Code untuk Daftar:
+                            </p>
+                            <a href='https://me-qr.com' border='0' style='cursor:pointer;display:block'>
+                                <img src='https://storage2.me-qr.com/qr/239179379.png' alt='Create qr code for free' style="border-radius: var(--radius-md); box-shadow: var(--shadow-strawberry); max-width: 200px; border: 3px solid var(--strawberry-light);">
+                            </a>
+                            <a href='https://me-qr.com' border='0' style='cursor:default;display:none'>Create qr code for free</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Back Button -->
+                <div style="margin-top: 2rem;">
+                    <button class="btn btn-ghost" onclick="showPage('intro')">⬅️ Kembali ke Menu Utama</button>
                 </div>
             </div>
         </div>
