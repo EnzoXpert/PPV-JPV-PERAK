@@ -1053,11 +1053,16 @@
                             <h4 style="font-size: 1.5rem; font-weight: 700; margin-bottom: var(--space-4); color: var(--success-500);">
                                 IMBAS QR CODE
                             </h4>
-                            <p style="color: var(--neutral-300); margin-bottom: var(--space-6);">
+                            <p style="color: var(--neutral-300); margin-bottom: var(--space-4);">
                                 Pendaftaran pantas dengan QR Code
                             </p>
+                            <div style="font-size: 0.9rem; color: var(--neutral-400); margin-bottom: var(--space-6);">
+                                ✅ Format JSON, URL, Teks<br>
+                                ✅ Auto-detect nama peserta<br>
+                                ✅ Daftar terus ke sistem
+                            </div>
                             <div class="btn btn-secondary btn-large" style="pointer-events: none;">
-                                📱 Imbas QR
+                                📱 Imbas QR Sekarang
                             </div>
                         </div>
                     </div>
@@ -2145,30 +2150,143 @@
             },
 
             onQRScanSuccess(decodedText) {
+                console.log('QR Code detected:', decodedText);
+                
                 try {
-                    // Try to parse as JSON first
-                    const data = JSON.parse(decodedText);
-                    if (data.name) {
-                        this.registerFromQR(data.name, data.position || '', data.district || '');
+                    // Try multiple formats
+                    let participantData = null;
+                    
+                    // Format 1: JSON object
+                    try {
+                        const data = JSON.parse(decodedText);
+                        if (data.name) {
+                            participantData = {
+                                name: data.name,
+                                position: data.position || data.jawatan || '',
+                                district: data.district || data.daerah || '',
+                                ic: data.ic || data.nric || '',
+                                phone: data.phone || data.telefon || ''
+                            };
+                        }
+                    } catch (e) {
+                        // Not JSON, try other formats
                     }
+                    
+                    // Format 2: URL with parameters
+                    if (!participantData && decodedText.includes('?')) {
+                        try {
+                            const url = new URL(decodedText);
+                            const params = url.searchParams;
+                            if (params.get('name') || params.get('nama')) {
+                                participantData = {
+                                    name: params.get('name') || params.get('nama'),
+                                    position: params.get('position') || params.get('jawatan') || '',
+                                    district: params.get('district') || params.get('daerah') || '',
+                                    ic: params.get('ic') || params.get('nric') || '',
+                                    phone: params.get('phone') || params.get('telefon') || ''
+                                };
+                            }
+                        } catch (e) {
+                            // Not a valid URL
+                        }
+                    }
+                    
+                    // Format 3: Pipe-separated values (Name|Position|District|IC|Phone)
+                    if (!participantData && decodedText.includes('|')) {
+                        const parts = decodedText.split('|');
+                        if (parts.length >= 1 && parts[0].trim()) {
+                            participantData = {
+                                name: parts[0].trim(),
+                                position: parts[1] ? parts[1].trim() : '',
+                                district: parts[2] ? parts[2].trim() : '',
+                                ic: parts[3] ? parts[3].trim() : '',
+                                phone: parts[4] ? parts[4].trim() : ''
+                            };
+                        }
+                    }
+                    
+                    // Format 4: Comma-separated values
+                    if (!participantData && decodedText.includes(',')) {
+                        const parts = decodedText.split(',');
+                        if (parts.length >= 1 && parts[0].trim()) {
+                            participantData = {
+                                name: parts[0].trim(),
+                                position: parts[1] ? parts[1].trim() : '',
+                                district: parts[2] ? parts[2].trim() : '',
+                                ic: parts[3] ? parts[3].trim() : '',
+                                phone: parts[4] ? parts[4].trim() : ''
+                            };
+                        }
+                    }
+                    
+                    // Format 5: Plain text name
+                    if (!participantData) {
+                        const name = decodedText.trim();
+                        if (name && name.length > 1) {
+                            participantData = {
+                                name: name,
+                                position: '',
+                                district: '',
+                                ic: '',
+                                phone: ''
+                            };
+                        }
+                    }
+                    
+                    if (participantData && participantData.name) {
+                        this.registerFromQR(participantData);
+                    } else {
+                        NotificationSystem.show('⚠️ QR code tidak mengandungi maklumat nama yang sah!', 'error');
+                    }
+                    
                 } catch (error) {
-                    // If not JSON, treat as plain text name
-                    this.registerFromQR(decodedText.trim(), '', '');
+                    console.error('QR processing error:', error);
+                    NotificationSystem.show('❌ Gagal memproses QR code!', 'error');
                 }
             },
 
-            registerFromQR(name, position, district) {
-                if (AppState.participants.some(p => p === name || (typeof p === 'object' && p.name === name))) {
-                    NotificationSystem.show('⚠️ Peserta sudah wujud!', 'error');
+            registerFromQR(participantData) {
+                const name = participantData.name;
+                
+                // Check if participant already exists
+                if (AppState.participants.some(p => {
+                    if (typeof p === 'string') return p === name;
+                    return p.name === name;
+                })) {
+                    NotificationSystem.show('⚠️ Peserta sudah wujud dalam senarai!', 'error');
                     return;
                 }
 
+                // Add participant (keep simple format for wheel compatibility)
                 AppState.participants.push(name);
+                
+                // Store detailed info separately if needed (optional enhancement)
+                if (!AppState.participantDetails) {
+                    AppState.participantDetails = {};
+                }
+                AppState.participantDetails[name] = participantData;
+                
                 StateManager.updateUI();
                 StateManager.save();
-                NotificationSystem.show(`🍓 ${name} berjaya didaftar melalui QR!`, 'success');
+                
+                // Create success message with details
+                let successMsg = `🍓 ${name} berjaya didaftar melalui QR!`;
+                if (participantData.position) {
+                    successMsg += `\n📋 Jawatan: ${participantData.position}`;
+                }
+                if (participantData.district) {
+                    successMsg += `\n📍 Daerah: ${participantData.district}`;
+                }
+                
+                NotificationSystem.show(successMsg, 'success');
                 AudioManager.play('win');
+                AnimationSystem.createConfetti();
                 this.closeQR();
+                
+                // Auto redirect to participants page to show the new registration
+                setTimeout(() => {
+                    NavigationSystem.showPage('participants');
+                }, 2000);
             }
         };
 
@@ -2219,32 +2337,121 @@
                 }
 
                 try {
-                    // Create QR data
-                    const qrData = JSON.stringify({
-                        name: name,
-                        event: 'Mini Konvensyen PPV JPV PERAK 2025',
-                        timestamp: new Date().toISOString()
-                    });
+                    // Create multiple QR data formats for better compatibility
+                    const qrDataFormats = {
+                        json: JSON.stringify({
+                            name: name,
+                            event: 'Mini Konvensyen PPV JPV PERAK 2025',
+                            timestamp: new Date().toISOString(),
+                            type: 'participant_registration'
+                        }),
+                        url: `https://minikonvensyen2025.replit.app/?action=register&name=${encodeURIComponent(name)}&event=ppv_jpv_perak`,
+                        simple: name,
+                        structured: `${name}|Peserta|JPV Perak|${new Date().toLocaleDateString('ms-MY')}`
+                    };
 
-                    // Generate QR code using a simple method
+                    // Generate QR URLs using qr-server.com API
+                    const qrUrls = {
+                        json: `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(qrDataFormats.json)}`,
+                        url: `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(qrDataFormats.url)}`,
+                        simple: `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(qrDataFormats.simple)}`,
+                        structured: `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(qrDataFormats.structured)}`
+                    };
+
                     const qrDisplay = DOM.select('#qrCodeDisplay');
                     qrDisplay.innerHTML = `
                         <div class="card" style="padding: var(--space-6);">
-                            <h4 style="margin-bottom: var(--space-4);">QR Code untuk: ${name}</h4>
-                            <div style="font-family: monospace; font-size: 0.8rem; word-break: break-all; background: var(--glass-light); padding: var(--space-4); border-radius: var(--radius-md);">
-                                ${qrData}
+                            <h4 style="margin-bottom: var(--space-6); text-align: center; color: var(--primary-400);">
+                                📱 QR Code untuk: <span style="color: var(--accent-400);">${name}</span>
+                            </h4>
+                            
+                            <div class="grid grid-2" style="gap: var(--space-4); margin-bottom: var(--space-6);">
+                                <div style="text-align: center;">
+                                    <h5 style="margin-bottom: var(--space-3); color: var(--success-500);">📋 Format JSON (Disyorkan)</h5>
+                                    <img src="${qrUrls.json}" 
+                                         style="border: 2px solid var(--success-500); border-radius: var(--radius-lg); width: 150px; height: 150px;" 
+                                         alt="QR JSON Format"
+                                         onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                                    <div style="display: none; background: var(--glass-light); padding: var(--space-4); border-radius: var(--radius-md); font-size: 0.7rem; word-break: break-all;">
+                                        ${qrDataFormats.json}
+                                    </div>
+                                </div>
+                                
+                                <div style="text-align: center;">
+                                    <h5 style="margin-bottom: var(--space-3); color: var(--primary-500);">🔗 Format URL</h5>
+                                    <img src="${qrUrls.url}" 
+                                         style="border: 2px solid var(--primary-500); border-radius: var(--radius-lg); width: 150px; height: 150px;" 
+                                         alt="QR URL Format"
+                                         onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                                    <div style="display: none; background: var(--glass-light); padding: var(--space-4); border-radius: var(--radius-md); font-size: 0.7rem; word-break: break-all;">
+                                        ${qrDataFormats.url}
+                                    </div>
+                                </div>
                             </div>
-                            <p style="margin-top: var(--space-4); color: var(--neutral-400); font-size: 0.9rem;">
-                                Salin teks di atas atau gunakan QR generator luar untuk kod visual
-                            </p>
+                            
+                            <div style="text-align: center; margin-bottom: var(--space-4);">
+                                <button class="btn btn-secondary" onclick="QRCodeManager.downloadQR('${qrUrls.json}', '${name}')">
+                                    📥 Muat Turun QR
+                                </button>
+                                <button class="btn btn-accent" onclick="QRCodeManager.shareQR('${name}', '${qrDataFormats.json}')">
+                                    📤 Kongsi QR
+                                </button>
+                            </div>
+                            
+                            <div style="background: var(--glass-light); padding: var(--space-4); border-radius: var(--radius-md); border-left: 4px solid var(--accent-500);">
+                                <h6 style="color: var(--accent-400); margin-bottom: var(--space-2);">💡 Panduan Penggunaan:</h6>
+                                <ul style="color: var(--neutral-300); font-size: 0.9rem; margin: 0; padding-left: var(--space-4);">
+                                    <li>📱 Peserta boleh imbas QR untuk daftar automatik</li>
+                                    <li>🍓 QR mengandungi nama dan maklumat acara</li>
+                                    <li>⚡ Pendaftaran segera tanpa taip manual</li>
+                                    <li>📊 Data disimpan dalam sistem Lucky Draw</li>
+                                </ul>
+                            </div>
                         </div>
                     `;
 
-                    NotificationSystem.show('📱 QR Code dijana!', 'success');
+                    NotificationSystem.show('📱 QR Code berjaya dijana!', 'success');
+                    AnimationSystem.createConfetti();
                 } catch (error) {
                     NotificationSystem.show('❌ Gagal jana QR Code', 'error');
                     console.error('QR generation error:', error);
                 }
+            },
+
+            downloadQR(qrUrl, name) {
+                try {
+                    const a = DOM.create('a');
+                    a.href = qrUrl;
+                    a.download = `QR_${name.replace(/[^a-zA-Z0-9]/g, '_')}_${new Date().toISOString().split('T')[0]}.png`;
+                    a.click();
+                    NotificationSystem.show('📥 QR Code dimuat turun!', 'success');
+                } catch (error) {
+                    NotificationSystem.show('❌ Gagal muat turun QR', 'error');
+                }
+            },
+
+            shareQR(name, qrData) {
+                if (navigator.share) {
+                    navigator.share({
+                        title: `QR Code - ${name}`,
+                        text: `QR Code untuk pendaftaran ${name} di Mini Konvensyen PPV JPV PERAK 2025`,
+                        url: window.location.href
+                    }).then(() => {
+                        NotificationSystem.show('📤 QR Code dikongsi!', 'success');
+                    }).catch(() => {
+                        this.fallbackShare(name, qrData);
+                    });
+                } else {
+                    this.fallbackShare(name, qrData);
+                }
+            },
+
+            fallbackShare(name, qrData) {
+                navigator.clipboard.writeText(qrData).then(() => {
+                    NotificationSystem.show('📋 Data QR disalin ke clipboard!', 'success');
+                }).catch(() => {
+                    NotificationSystem.show('💡 Salin manual data QR dari kotak di atas', 'info');
+                });
             }
         };
 
