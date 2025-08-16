@@ -16,12 +16,20 @@
             --primary: #ff3366;
             --secondary: #cc0033;
             --gold-solid: #ffd700;
-            --dark: #000033;
+            --gold-light: #ffeb3b;
+            --dark: #0a0a1a;
+            --dark-light: #1a1a2e;
             --white: #ffffff;
-            --radius-sm: 8px;
-            --radius-md: 12px;
-            --radius-lg: 16px;
-            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            --glass: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --radius-sm: 12px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 8px 32px rgba(0, 0, 0, 0.2);
+            --shadow-lg: 0 16px 64px rgba(0, 0, 0, 0.3);
+            --transition: all 0.4s cubic-bezier(0.23, 1, 0.320, 1);
+            --glow: 0 0 20px rgba(255, 215, 0, 0.3);
         }
 
         * {
@@ -32,11 +40,27 @@
         }
 
         body {
-            background-color: var(--dark);
+            background: linear-gradient(135deg, var(--dark) 0%, #1a1a2e 50%, var(--dark) 100%);
             color: var(--white);
             min-height: 100vh;
             overflow-x: hidden;
             text-align: center;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 20%, rgba(255, 51, 102, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 215, 0, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(204, 0, 51, 0.05) 0%, transparent 50%);
+            z-index: -2;
+            animation: backgroundPulse 20s ease-in-out infinite;
         }
 
         .animated-gradient-background {
@@ -46,41 +70,74 @@
             width: 100%;
             height: 100%;
             z-index: -1;
-            background: linear-gradient(45deg, var(--primary), var(--secondary), var(--gold-solid), var(--dark));
+            background: linear-gradient(45deg, 
+                rgba(255, 51, 102, 0.03), 
+                rgba(204, 0, 51, 0.05), 
+                rgba(255, 215, 0, 0.02), 
+                rgba(10, 10, 26, 0.8)
+            );
             background-size: 400% 400%;
-            animation: gradientAnimation 15s ease infinite;
+            animation: gradientAnimation 25s ease infinite;
         }
 
         @keyframes gradientAnimation {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
+            0%, 100% { background-position: 0% 50%; }
+            25% { background-position: 100% 50%; }
+            50% { background-position: 100% 100%; }
+            75% { background-position: 0% 100%; }
+        }
+
+        @keyframes backgroundPulse {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
         }
 
         .container {
-            max-width: 1100px;
+            max-width: 1200px;
             margin: 0 auto;
             padding: 2rem 1rem;
+            position: relative;
         }
 
         header {
-            margin-bottom: 2rem;
+            margin-bottom: 3rem;
+            position: relative;
         }
 
         .logo {
-            width: 80px;
-            height: 80px;
+            width: 90px;
+            height: 90px;
             border-radius: 50%;
-            box-shadow: 0 0 20px rgba(255, 215, 0, .25);
-            margin-bottom: 1rem;
+            box-shadow: var(--glow), var(--shadow-md);
+            margin-bottom: 1.5rem;
+            transition: var(--transition);
+            border: 3px solid var(--glass-border);
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.5), var(--shadow-lg);
         }
 
         h1 {
             font-family: 'Poppins', sans-serif;
-            font-size: clamp(2rem, 5vw, 3rem);
+            font-size: clamp(2.2rem, 6vw, 3.5rem);
             font-weight: 800;
-            color: var(--gold-solid);
-            text-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+            background: linear-gradient(135deg, var(--gold-solid) 0%, var(--gold-light) 50%, var(--gold-solid) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.4);
+            position: relative;
+            animation: titleGlow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes titleGlow {
+            0% { filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.3)); }
+            100% { filter: drop-shadow(0 0 40px rgba(255, 215, 0, 0.6)); }
         }
 
         .page {
@@ -101,61 +158,195 @@
         }
 
         .card {
-            background: rgba(0, 0, 0, 0.2);
-            backdrop-filter: blur(10px);
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
             border-radius: var(--radius-lg);
-            padding: 2rem;
+            padding: 2.5rem;
             width: 100%;
-            max-width: 500px;
-            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            max-width: 550px;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.8s ease;
+        }
+
+        .card:hover::before {
+            left: 100%;
         }
 
         button, .btn {
-            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
             border: none;
             color: var(--white);
-            padding: 1rem 2rem;
+            padding: 1.2rem 2.5rem;
             border-radius: var(--radius-md);
             font-weight: 600;
             cursor: pointer;
             transition: var(--transition);
-            box-shadow: 0 4px 15px rgba(0,0,0,.2);
+            box-shadow: var(--shadow-sm);
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 1.5px;
             font-family: 'Poppins', sans-serif;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        button:hover::before {
+            left: 100%;
         }
 
         button:hover, .btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 25px rgba(0,0,0,.3);
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: var(--shadow-md);
+            background: linear-gradient(135deg, #ff4577, #dd0044);
+        }
+        
+        button:active {
+            transform: translateY(-1px) scale(0.98);
         }
         
         button:disabled {
             opacity: 0.5;
             cursor: not-allowed;
+            transform: none;
         }
 
         input, textarea {
             width: 100%;
-            padding: 1rem;
-            border-radius: var(--radius-sm);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            background: rgba(255, 255, 255, 0.05);
+            padding: 1.2rem 1.5rem;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--glass-border);
+            background: var(--glass);
+            backdrop-filter: blur(10px);
             color: var(--white);
             margin-bottom: 1rem;
             font-size: 1rem;
+            transition: var(--transition);
+            box-shadow: var(--shadow-sm);
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--gold-solid);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.2);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        input::placeholder, textarea::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* Floating particles animation */
+        .floating-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .particle {
+            position: absolute;
+            background: var(--gold-solid);
+            border-radius: 50%;
+            opacity: 0.6;
+            animation: float 8s infinite linear;
+        }
+
+        .particle:nth-child(odd) {
+            background: var(--primary);
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-10px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Enhanced page transitions */
+        .page {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+        }
+
+        .page.active {
+            opacity: 1;
+            transform: translateY(0);
         }
 
         .wheel-container {
             position: relative;
-            width: min(500px, 90vw);
-            height: min(500px, 90vw);
+            width: min(520px, 90vw);
+            height: min(520px, 90vw);
             margin: 2rem auto;
+        }
+        
+        .wheel-container::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            background: conic-gradient(
+                from 0deg,
+                var(--gold-solid),
+                var(--primary),
+                var(--secondary),
+                var(--gold-solid)
+            );
+            border-radius: 50%;
+            z-index: -1;
+            animation: wheelGlow 4s linear infinite;
+        }
+
+        @keyframes wheelGlow {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
         }
         
         #wheelCanvas {
             width: 100%;
             height: 100%;
+            border-radius: 50%;
+            box-shadow: var(--shadow-lg), inset 0 0 20px rgba(0, 0, 0, 0.3);
         }
 
         .winner-announcement {
@@ -163,25 +354,47 @@
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            background: rgba(0,0,0,.8);
-            backdrop-filter: blur(10px);
+            background: var(--glass);
+            backdrop-filter: blur(30px);
+            border: 1px solid var(--glass-border);
             padding: 3rem;
             border-radius: var(--radius-lg);
             z-index: 1000;
-            animation: popIn 0.3s ease-out;
+            animation: popIn 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            box-shadow: var(--shadow-lg);
+            text-align: center;
         }
 
         .winner-name {
-            font-size: 2.5rem;
+            font-size: clamp(2rem, 5vw, 3rem);
             font-weight: bold;
-            color: var(--gold-solid);
+            background: linear-gradient(135deg, var(--gold-solid) 0%, var(--gold-light) 50%, var(--gold-solid) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
             margin-top: 1rem;
             margin-bottom: 2rem;
+            animation: winnerGlow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes winnerGlow {
+            0% { filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.5)); }
+            100% { filter: drop-shadow(0 0 40px rgba(255, 215, 0, 0.8)); }
         }
 
         @keyframes popIn {
-            from { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
-            to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+            0% { 
+                opacity: 0; 
+                transform: translate(-50%, -50%) scale(0.5) rotate(-10deg); 
+            }
+            50% { 
+                transform: translate(-50%, -50%) scale(1.1) rotate(5deg); 
+            }
+            100% { 
+                opacity: 1; 
+                transform: translate(-50%, -50%) scale(1) rotate(0deg); 
+            }
         }
 
         .confetti-canvas {
@@ -198,6 +411,7 @@
 </head>
 <body>
     <div class="animated-gradient-background"></div>
+    <div class="floating-particles" id="floating-particles"></div>
     <canvas class="confetti-canvas" id="confetti-canvas"></canvas>
 
     <div class="container">
@@ -416,9 +630,96 @@
             });
         }
 
+        // Floating particles system
+        function createFloatingParticles() {
+            const container = document.getElementById('floating-particles');
+            
+            function createParticle() {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                
+                const size = Math.random() * 4 + 2;
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDuration = (Math.random() * 6 + 8) + 's';
+                particle.style.animationDelay = Math.random() * 2 + 's';
+                
+                container.appendChild(particle);
+                
+                setTimeout(() => {
+                    particle.remove();
+                }, 10000);
+            }
+            
+            // Create particles periodically
+            setInterval(createParticle, 1500);
+        }
+
+        // Enhanced confetti with custom colors
+        function createCustomConfetti() {
+            const colors = ['#FFD700', '#FF3366', '#CC0033', '#FFEB3B', '#FFA500'];
+            
+            confetti({
+                particleCount: 100,
+                spread: 70,
+                origin: { y: 0.6 },
+                colors: colors,
+                gravity: 0.8,
+                drift: 0.1,
+                ticks: 200
+            });
+            
+            // Additional confetti bursts
+            setTimeout(() => {
+                confetti({
+                    particleCount: 50,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: colors
+                });
+            }, 250);
+            
+            setTimeout(() => {
+                confetti({
+                    particleCount: 50,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: colors
+                });
+            }, 400);
+        }
+
+        // Enhanced winner announcement
+        function announceWinner(finalAngle) {
+            sounds.spin.stop();
+            sounds.win.play();
+            
+            const degreesPerParticipant = 360 / participants.length;
+            const winnerIndex = Math.floor(((360 - (finalAngle % 360)) / degreesPerParticipant));
+            const winner = participants.splice(winnerIndex, 1)[0];
+            winners.push(winner);
+
+            const tpl = document.getElementById('winnerTemplate').innerHTML;
+            const winnerEl = document.createElement('div');
+            winnerEl.innerHTML = tpl;
+            winnerEl.id = 'currentWinner';
+            winnerEl.querySelector('.winner-name').textContent = winner.name;
+            document.body.appendChild(winnerEl);
+
+            // Enhanced confetti
+            createCustomConfetti();
+            
+            buildWheel();
+            document.getElementById('spinButton').disabled = false;
+        }
+
         window.onload = async () => {
             await loadParticipantsFromSheet();
             buildWheel();
+            createFloatingParticles();
         };
     </script>
 </body>
