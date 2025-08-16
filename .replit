@@ -1,3 +1,7 @@
+curl "$REPLIT_DB_URL?prefix=key"
+curl -XDELETE $REPLIT_DB_URL/key
+curl $REPLIT_DB_URL/key
+curl $REPLIT_DB_URL -d 'key = value'
 entrypoint = "index.html"
 modules = ["web"]
 
@@ -17,5 +21,4 @@ name = "Serve static"
 mode = "sequential"
 
 [[workflows.workflow.tasks]]
-task = "workflow.run"
-args = "Serve static"
+task = "packager.installForAll"
