@@ -232,8 +232,8 @@
         }
 
         .logo {
-            width: 120px;
-            height: 120px;
+            width: 180px;
+            height: 180px;
             border-radius: var(--radius-full);
             border: 4px solid var(--primary-500);
             box-shadow: var(--shadow-glow);
@@ -904,8 +904,23 @@
                          class="logo"
                          onerror="this.src='https://www.jpvpk.gov.my/images/favicon.ico'">
                 </div>
-                <h1 class="title">🍓 Mini Konvensyen PPV JPV PERAK</h1>
-                <p class="subtitle">Premium Lucky Draw System 2025</p>
+                <div class="text-center mb-8" style="background: var(--glass-strong); backdrop-filter: blur(40px); border: 2px solid var(--primary-500); border-radius: var(--radius-2xl); padding: var(--space-8);">
+                    <h1 style="font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 900; color: var(--primary-400); margin-bottom: var(--space-4);">
+                        🍓 MINI KONVENSYEN PROGRAM PENGEMBANGAN VETERINAR 🍓
+                    </h1>
+                    <div style="font-size: 1.4rem; font-weight: 700; color: var(--accent-400); margin-bottom: var(--space-3);">
+                        📅 19-21 OGOS 2025
+                    </div>
+                    <div style="font-size: 1.2rem; font-weight: 600; color: var(--success-500); margin-bottom: var(--space-3);">
+                        📍 CAMERON HIGHLANDS, PAHANG
+                    </div>
+                    <div style="font-size: 1.1rem; font-weight: 600; color: var(--neutral-200); margin-bottom: var(--space-4);">
+                        🏢 JABATAN PERKHIDMATAN VETERINAR NEGERI PERAK
+                    </div>
+                    <div style="font-size: 1.3rem; font-weight: 700; color: var(--accent-400); font-style: italic; text-shadow: 0 0 10px var(--accent-400);">
+                        "Memperkasa Perniagaan Veterinar Bersama"
+                    </div>
+                </div>
             </div>
 
             <!-- Navigation -->
@@ -940,30 +955,7 @@
                         <strong>📅 19-21 Ogos 2025 | 📍 Cameron Highlands</strong>
                     </p>
 
-                    <!-- Enhanced Countdown Timer -->
-                    <div class="card">
-                        <h3 class="text-center mb-6" style="font-size: 1.8rem; font-weight: 600;">
-                            ⏰ Kiraan Detik ke Lucky Draw
-                        </h3>
-                        <div class="countdown-grid" id="countdown">
-                            <div class="countdown-item">
-                                <div class="countdown-number" id="days">00</div>
-                                <div class="countdown-label">Hari</div>
-                            </div>
-                            <div class="countdown-item">
-                                <div class="countdown-number" id="hours">00</div>
-                                <div class="countdown-label">Jam</div>
-                            </div>
-                            <div class="countdown-item">
-                                <div class="countdown-number" id="minutes">00</div>
-                                <div class="countdown-label">Minit</div>
-                            </div>
-                            <div class="countdown-item">
-                                <div class="countdown-number" id="seconds">00</div>
-                                <div class="countdown-label">Saat</div>
-                            </div>
-                        </div>
-                    </div>
+                    
                 </div>
             </div>
 
@@ -1021,6 +1013,18 @@
                             </div>
                         </div>
                     </div>
+                </div>
+            </div>
+
+            <!-- Premium Lucky Draw System Title -->
+            <div class="card">
+                <div class="text-center">
+                    <h2 style="font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 900; background: linear-gradient(135deg, var(--primary-400), var(--accent-400)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: var(--space-4);">
+                        🍓 Premium Lucky Draw System 2025 🍓
+                    </h2>
+                    <p style="font-size: 1.2rem; color: var(--neutral-300);">
+                        Sistem Cabutan Bertuah Profesional dengan Teknologi Terkini
+                    </p>
                 </div>
             </div>
 
@@ -1142,13 +1146,35 @@
 
             <!-- Main Action Buttons -->
             <div class="card">
-                <div class="grid grid-2">
-                    <button class="btn btn-accent btn-large" onclick="showPage('wheel')" style="font-size: 1.3rem; padding: var(--space-6) var(--space-8);">
-                        🎰 Lucky Draw Strawberry
+                <div class="text-center">
+                    <button class="btn btn-accent btn-large" onclick="showPage('participants')" style="font-size: 1.3rem; padding: var(--space-6) var(--space-8);">
+                        👥 Lihat Peserta Berdaftar
                     </button>
-                    <button class="btn btn-secondary btn-large" onclick="loadSampleData()" style="font-size: 1.3rem; padding: var(--space-6) var(--space-8);">
-                        📝 Muat Data Contoh
-                    </button>
+                </div>
+            </div>
+
+            <!-- Countdown Timer Section at Bottom -->
+            <div class="card">
+                <h3 class="text-center mb-6" style="font-size: 1.8rem; font-weight: 600;">
+                    ⏰ Kiraan Detik ke Lucky Draw Strawberry
+                </h3>
+                <div class="countdown-grid" id="countdown">
+                    <div class="countdown-item">
+                        <div class="countdown-number" id="days">00</div>
+                        <div class="countdown-label">Hari</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-number" id="hours">00</div>
+                        <div class="countdown-label">Jam</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-number" id="minutes">00</div>
+                        <div class="countdown-label">Minit</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-number" id="seconds">00</div>
+                        <div class="countdown-label">Saat</div>
+                    </div>
                 </div>
             </div>
 
@@ -1176,6 +1202,14 @@
                             <h5 style="font-weight: 600;">Senarai Pemenang</h5>
                         </div>
                     </div>
+                </div>
+                <div class="grid grid-2 mt-6">
+                    <button class="btn btn-accent btn-large" onclick="showPage('wheel')" style="font-size: 1.2rem;">
+                        🎰 Lucky Draw Strawberry
+                    </button>
+                    <button class="btn btn-secondary btn-large" onclick="loadSampleData()" style="font-size: 1.2rem;">
+                        📝 Muat Data Contoh
+                    </button>
                 </div>
                 <div class="grid grid-2 mt-6">
                     <button class="btn btn-large" onclick="exportAllData()" style="background: linear-gradient(135deg, var(--primary-600), var(--primary-500));">
