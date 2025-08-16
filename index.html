@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ms">
 <head>
@@ -25,7 +26,7 @@
             --primary-700: #b91c1c;
             --primary-800: #991b1b;
             --primary-900: #7f1d1d;
-
+            
             --accent-50: #fffbeb;
             --accent-100: #fef3c7;
             --accent-200: #fde68a;
@@ -36,10 +37,10 @@
             --accent-700: #b45309;
             --accent-800: #92400e;
             --accent-900: #78350f;
-
+            
             --success-500: #10b981;
             --success-600: #059669;
-
+            
             --neutral-50: #fafafa;
             --neutral-100: #f5f5f5;
             --neutral-200: #e5e5e5;
@@ -50,13 +51,13 @@
             --neutral-700: #404040;
             --neutral-800: #262626;
             --neutral-900: #171717;
-
+            
             /* Glass & Materials */
             --glass-light: rgba(255, 255, 255, 0.08);
             --glass-medium: rgba(255, 255, 255, 0.12);
             --glass-strong: rgba(255, 255, 255, 0.16);
             --glass-border: rgba(255, 255, 255, 0.18);
-
+            
             /* Shadows & Effects */
             --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
             --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
@@ -64,14 +65,14 @@
             --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
             --shadow-glow: 0 0 30px rgb(239 68 68 / 0.3);
             --shadow-glow-accent: 0 0 25px rgb(245 158 11 / 0.3);
-
+            
             /* Animations */
             --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
             --transition-base: 300ms cubic-bezier(0.4, 0, 0.2, 1);
             --transition-slow: 500ms cubic-bezier(0.4, 0, 0.2, 1);
             --bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
             --elastic: cubic-bezier(0.175, 0.885, 0.32, 1.275);
-
+            
             /* Spacing */
             --space-1: 0.25rem;
             --space-2: 0.5rem;
@@ -84,7 +85,7 @@
             --space-12: 3rem;
             --space-16: 4rem;
             --space-20: 5rem;
-
+            
             /* Borders */
             --radius-sm: 0.375rem;
             --radius-md: 0.5rem;
@@ -231,8 +232,8 @@
         }
 
         .logo {
-            width: 180px;
-            height: 180px;
+            width: 120px;
+            height: 120px;
             border-radius: var(--radius-full);
             border: 4px solid var(--primary-500);
             box-shadow: var(--shadow-glow);
@@ -903,10 +904,8 @@
                          class="logo"
                          onerror="this.src='https://www.jpvpk.gov.my/images/favicon.ico'">
                 </div>
-            </div>
-
-            <h1 class="title">🍓 MINI KONVENSYEN PROGRAM PENGEMBANGAN VETERINAR 🍓</h1>
-            <p class="subtitle">Sistem Cabutan Bertuah Premium dengan Teknologi Terkini</p>
+                <h1 class="title">🍓 Mini Konvensyen PPV JPV PERAK</h1>
+                <p class="subtitle">Premium Lucky Draw System 2025</p>
             </div>
 
             <!-- Navigation -->
@@ -916,6 +915,12 @@
                 </button>
                 <button class="nav-button" onclick="showPage('participants')" id="nav-participants">
                     👥 Peserta
+                </button>
+                <button class="nav-button" onclick="showPage('wheel')" id="nav-wheel">
+                    🎰 Lucky Draw
+                </button>
+                <button class="nav-button" onclick="showPage('winners')" id="nav-winners">
+                    🏆 Pemenang
                 </button>
                 <button class="nav-button" onclick="showAdminLogin()" id="nav-admin">
                     🔐 Admin
@@ -935,7 +940,30 @@
                         <strong>📅 19-21 Ogos 2025 | 📍 Cameron Highlands</strong>
                     </p>
 
-
+                    <!-- Enhanced Countdown Timer -->
+                    <div class="card">
+                        <h3 class="text-center mb-6" style="font-size: 1.8rem; font-weight: 600;">
+                            ⏰ Kiraan Detik ke Lucky Draw
+                        </h3>
+                        <div class="countdown-grid" id="countdown">
+                            <div class="countdown-item">
+                                <div class="countdown-number" id="days">00</div>
+                                <div class="countdown-label">Hari</div>
+                            </div>
+                            <div class="countdown-item">
+                                <div class="countdown-number" id="hours">00</div>
+                                <div class="countdown-label">Jam</div>
+                            </div>
+                            <div class="countdown-item">
+                                <div class="countdown-number" id="minutes">00</div>
+                                <div class="countdown-label">Minit</div>
+                            </div>
+                            <div class="countdown-item">
+                                <div class="countdown-number" id="seconds">00</div>
+                                <div class="countdown-label">Saat</div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
 
@@ -996,27 +1024,47 @@
                 </div>
             </div>
 
-            <!-- Countdown Timer -->
+            <!-- Quick Access Panel -->
             <div class="card">
-                <h3 class="text-center mb-6" style="font-size: 1.8rem; font-weight: 600;">
-                    ⏰ Kiraan Detik ke Lucky Draw
+                <h3 class="text-accent mb-8" style="font-size: 2rem; font-weight: 700; text-align: center;">
+                    🎯 Akses Pantas
                 </h3>
-                <div class="countdown-grid" id="countdown">
-                    <div class="countdown-item">
-                        <div class="countdown-number" id="days">00</div>
-                        <div class="countdown-label">Hari</div>
+                <div class="grid grid-2">
+                    <!-- Participant Registration -->
+                    <div class="card" onclick="showRegistrationModal()" style="cursor: pointer; transition: var(--transition-base);">
+                        <div style="text-align: center;">
+                            <div style="font-size: 4rem; margin-bottom: var(--space-4);">📝</div>
+                            <h4 style="font-size: 1.5rem; font-weight: 700; margin-bottom: var(--space-4); color: var(--primary-400);">
+                                DAFTAR PESERTA
+                            </h4>
+                            <p style="color: var(--neutral-300); margin-bottom: var(--space-6);">
+                                Daftar untuk menyertai cabutan bertuah
+                            </p>
+                            <div class="btn btn-accent btn-large" style="pointer-events: none;">
+                                📝 Daftar Sekarang
+                            </div>
+                        </div>
                     </div>
-                    <div class="countdown-item">
-                        <div class="countdown-number" id="hours">00</div>
-                        <div class="countdown-label">Jam</div>
-                    </div>
-                    <div class="countdown-item">
-                        <div class="countdown-number" id="minutes">00</div>
-                        <div class="countdown-label">Minit</div>
-                    </div>
-                    <div class="countdown-item">
-                        <div class="countdown-number" id="seconds">00</div>
-                        <div class="countdown-label">Saat</div>
+
+                    <!-- QR Code Scanner -->
+                    <div class="card" onclick="showQRModal()" style="cursor: pointer; transition: var(--transition-base);">
+                        <div style="text-align: center;">
+                            <div style="font-size: 4rem; margin-bottom: var(--space-4);">📱</div>
+                            <h4 style="font-size: 1.5rem; font-weight: 700; margin-bottom: var(--space-4); color: var(--success-500);">
+                                IMBAS QR CODE
+                            </h4>
+                            <p style="color: var(--neutral-300); margin-bottom: var(--space-4);">
+                                Pendaftaran pantas dengan QR Code
+                            </p>
+                            <div style="font-size: 0.9rem; color: var(--neutral-400); margin-bottom: var(--space-6);">
+                                ✅ Format JSON, URL, Teks<br>
+                                ✅ Auto-detect nama peserta<br>
+                                ✅ Daftar terus ke sistem
+                            </div>
+                            <div class="btn btn-secondary btn-large" style="pointer-events: none;">
+                                📱 Imbas QR Sekarang
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -1094,14 +1142,15 @@
 
             <!-- Main Action Buttons -->
             <div class="card">
-                <div class="text-center">
-                    <button class="btn btn-accent btn-large" onclick="showPage('participants')" style="font-size: 1.3rem; padding: var(--space-6) var(--space-8);">
-                        👥 Lihat Peserta Berdaftar
+                <div class="grid grid-2">
+                    <button class="btn btn-accent btn-large" onclick="showPage('wheel')" style="font-size: 1.3rem; padding: var(--space-6) var(--space-8);">
+                        🎰 Lucky Draw Strawberry
+                    </button>
+                    <button class="btn btn-secondary btn-large" onclick="loadSampleData()" style="font-size: 1.3rem; padding: var(--space-6) var(--space-8);">
+                        📝 Muat Data Contoh
                     </button>
                 </div>
             </div>
-
-
 
             <!-- Admin Section -->
             <div id="adminSection" class="card" style="display: none; border: 2px solid var(--accent-500); background: var(--glass-strong);">
@@ -1127,14 +1176,6 @@
                             <h5 style="font-weight: 600;">Senarai Pemenang</h5>
                         </div>
                     </div>
-                </div>
-                <div class="grid grid-2 mt-6">
-                    <button class="btn btn-accent btn-large" onclick="showPage('wheel')" style="font-size: 1.2rem;">
-                        🎰 Lucky Draw Strawberry
-                    </button>
-                    <button class="btn btn-secondary btn-large" onclick="loadSampleData()" style="font-size: 1.2rem;">
-                        📝 Muat Data Contoh
-                    </button>
                 </div>
                 <div class="grid grid-2 mt-6">
                     <button class="btn btn-large" onclick="exportAllData()" style="background: linear-gradient(135deg, var(--primary-600), var(--primary-500));">
@@ -1335,7 +1376,7 @@
             <div id="qrSection">
                 <div class="mb-6" style="text-align: center;">
                     <p style="color: var(--neutral-300); margin-bottom: var(--space-4);">
-                        Imbas QR Code kehadiran untuk daftar Lucky Draw
+                        Imbas QR Code untuk pendaftaran pantas
                     </p>
                     <div id="qrReader" style="width: 300px; height: 300px; margin: 0 auto; border: 2px solid var(--primary-500); border-radius: var(--radius-lg);"></div>
                 </div>
@@ -1356,11 +1397,11 @@
 
     <!-- Audio Elements -->
     <audio id="spinSound" preload="auto">
-        <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1" type="audio/wav">
+        <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1" type="audio/wav">
     </audio>
 
     <audio id="winSound" preload="auto">
-        <source src="data:audio/wav;base64,UklGRnMJAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YU8JAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1" type="audio/wav">
+        <source src="data:audio/wav;base64,UklGRnMJAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YU8JAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1" type="audio/wav">
     </audio>
 
     <script>
@@ -1413,7 +1454,7 @@
 
             play(soundName) {
                 if (!AppState.animationSettings.enableSounds) return;
-
+                
                 try {
                     const sound = this.sounds[soundName];
                     if (sound) {
@@ -1444,13 +1485,13 @@
                 if (!AppState.animationSettings.enableParticles) return;
 
                 const container = DOM.select('#floatingElements');
-
+                
                 const createElement = () => {
                     const element = DOM.create('div', 'floating-element');
                     const size = Math.random() * 20 + 10;
                     const left = Math.random() * 100;
                     const duration = Math.random() * 10 + 10;
-
+                    
                     element.style.cssText = `
                         width: ${size}px;
                         height: ${size}px;
@@ -1458,9 +1499,9 @@
                         animation-duration: ${duration}s;
                         animation-delay: ${Math.random() * 5}s;
                     `;
-
+                    
                     container.appendChild(element);
-
+                    
                     setTimeout(() => element.remove(), duration * 1000);
                 };
 
@@ -1535,7 +1576,7 @@
                 DOM.selectAll('.toast').forEach(toast => toast.remove());
 
                 const toast = DOM.create('div', 'toast', message);
-
+                
                 // Add type-specific styling
                 if (type === 'success') {
                     toast.style.borderColor = 'var(--success-500)';
@@ -1583,7 +1624,7 @@
 
                 // Update participant list
                 this.updateParticipantList();
-
+                
                 // Update winners list
                 this.updateWinnersList();
 
@@ -1595,7 +1636,7 @@
 
             updateParticipantList() {
                 const container = DOM.select('#participantList');
-
+                
                 if (AppState.participants.length === 0) {
                     container.innerHTML = `
                         <div class="text-center text-muted" style="padding: var(--space-12);">
@@ -1621,7 +1662,7 @@
 
             updateWinnersList() {
                 const container = DOM.select('#winnersList');
-
+                
                 if (AppState.winners.length === 0) {
                     container.innerHTML = `
                         <div class="text-center text-muted" style="padding: var(--space-12);">
@@ -1852,49 +1893,20 @@
                 // Play spin sound
                 AudioManager.play('spin');
 
-                // Extended and more suspenseful wheel spinning
-                const spinDuration = 8000; // Increased from 4000ms to 8000ms (8 seconds)
-                const totalRotation = (Math.random() * 12 + 15) * 2 * Math.PI; // More rotations (15-27 full rotations)
+                // Animate wheel spinning
+                const spinDuration = CONFIG.ANIMATION_DURATION.wheel;
+                const totalRotation = (Math.random() * 8 + 10) * 2 * Math.PI; // 10-18 full rotations
                 const startTime = Date.now();
                 const startRotation = this.rotation;
 
                 const animateSpin = () => {
                     const elapsed = Date.now() - startTime;
                     const progress = Math.min(elapsed / spinDuration, 1);
-
-                    // Enhanced easing function for more dramatic deceleration
-                    let easeOut;
-                    if (progress < 0.7) {
-                        // Fast spinning phase
-                        easeOut = progress * 1.2;
-                    } else if (progress < 0.9) {
-                        // Medium deceleration
-                        easeOut = 0.84 + (progress - 0.7) * 0.6;
-                    } else {
-                        // Very slow final phase for suspense
-                        const finalPhase = (progress - 0.9) / 0.1;
-                        easeOut = 0.96 + finalPhase * 0.04 * (1 - Math.pow(1 - finalPhase, 4));
-                    }
-
+                    
+                    // Easing function for realistic deceleration
+                    const easeOut = 1 - Math.pow(1 - progress, 3);
                     this.rotation = startRotation + totalRotation * easeOut;
                     this.draw();
-
-                    // Update spinning indicator with suspense messages
-                    if (progress > 0.8) {
-                        indicator.innerHTML = `
-                            <div class="loading" style="margin: 0 auto var(--space-4);"></div>
-                            <p class="text-accent" style="font-size: 1.2rem; font-weight: 600; animation: pulse 1s infinite;">
-                                🍓 Hampir... Siapa yang bertuah? 🤔
-                            </p>
-                        `;
-                    } else if (progress > 0.6) {
-                        indicator.innerHTML = `
-                            <div class="loading" style="margin: 0 auto var(--space-4);"></div>
-                            <p class="text-accent" style="font-size: 1.2rem; font-weight: 600;">
-                                🎰 Roda semakin perlahan... 🍓
-                            </p>
-                        `;
-                    }
 
                     if (progress < 1) {
                         requestAnimationFrame(animateSpin);
@@ -1914,134 +1926,38 @@
                 const segmentAngle = (2 * Math.PI) / AppState.participants.length;
                 const normalizedRotation = (this.rotation % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI);
                 const winnerIndex = Math.floor((2 * Math.PI - normalizedRotation) / segmentAngle) % AppState.participants.length;
-
+                
                 const winner = AppState.participants[winnerIndex];
                 const category = DOM.select('#prizeCategory').value;
 
-                // Dramatic pause with suspense countdown
+                // Play win sound
+                AudioManager.play('win');
+
+                // Add to winners
+                AppState.winners.push({
+                    name: winner,
+                    category: category,
+                    time: new Date().toISOString()
+                });
+
+                // Remove from participants
+                AppState.participants.splice(winnerIndex, 1);
+
+                // Show winner
+                ModalSystem.showWinner(winner, category);
+
+                // Reset UI
+                AppState.spinning = false;
+                const spinButton = DOM.select('#spinButton');
                 const indicator = DOM.select('#spinningIndicator');
-                indicator.innerHTML = `
-                    <div style="text-align: center;">
-                        <div style="font-size: 4rem; margin-bottom: var(--space-4); animation: pulse 2s infinite;">🥁</div>
-                        <p class="text-accent" style="font-size: 1.4rem; font-weight: 700; animation: heartbeat 1.5s infinite;">
-                            Detik-detik mendebarkan...
-                        </p>
-                        <div id="suspenseCounter" style="font-size: 3rem; font-weight: 900; color: var(--accent-400); margin-top: var(--space-4);">3</div>
-                    </div>
-                `;
+                
+                spinButton.disabled = false;
+                spinButton.innerHTML = '🎰 PUTAR RODA BERTUAH! 🍓';
+                indicator.style.display = 'none';
 
-                // Add heartbeat animation
-                const style = document.createElement('style');
-                style.textContent = `
-                    @keyframes heartbeat {
-                        0%, 100% { transform: scale(1); }
-                        50% { transform: scale(1.05); }
-                    }
-                    @keyframes pulse {
-                        0%, 100% { opacity: 1; }
-                        50% { opacity: 0.7; }
-                    }
-                `;
-                document.head.appendChild(style);
-
-                // Suspense countdown
-                let countdown = 3;
-                const countdownInterval = setInterval(() => {
-                    countdown--;
-                    const counter = DOM.select('#suspenseCounter');
-                    if (counter) {
-                        if (countdown > 0) {
-                            counter.textContent = countdown;
-                            counter.style.animation = 'none';
-                            counter.offsetHeight; // Trigger reflow
-                            counter.style.animation = 'pulse 0.8s ease-in-out';
-                        } else {
-                            counter.textContent = '🍓';
-                            counter.style.fontSize = '5rem';
-                            counter.style.animation = 'heartbeat 0.5s ease-in-out 3';
-                        }
-                    }
-                }, 1000);
-
-                // Show winner after suspense countdown
-                setTimeout(() => {
-                    clearInterval(countdownInterval);
-                    
-                    // Enhanced winner reveal
-                    indicator.innerHTML = `
-                        <div style="text-align: center; animation: fadeIn 2s ease-out;">
-                            <div style="font-size: 6rem; margin-bottom: var(--space-6); animation: bounceIn 1.5s ease-out;">🎉</div>
-                            <p class="text-accent" style="font-size: 1.8rem; font-weight: 800; margin-bottom: var(--space-4);">
-                                PEMENANG BERTUAH ADALAH...
-                            </p>
-                            <div style="background: linear-gradient(135deg, var(--primary-400), var(--accent-400)); 
-                                        padding: var(--space-6); border-radius: var(--radius-2xl); 
-                                        font-size: 2.5rem; font-weight: 900; color: white; 
-                                        text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
-                                        animation: winnerGlow 2s ease-in-out infinite alternate;
-                                        transform: scale(0);
-                                        animation: scaleIn 2s ease-out forwards;">
-                                🍓 ${winner} 🍓
-                            </div>
-                        </div>
-                    `;
-
-                    // Add new animations
-                    const additionalStyle = document.createElement('style');
-                    additionalStyle.textContent = `
-                        @keyframes bounceIn {
-                            0% { transform: scale(0.3); opacity: 0; }
-                            50% { transform: scale(1.05); opacity: 1; }
-                            70% { transform: scale(0.9); }
-                            100% { transform: scale(1); }
-                        }
-                        @keyframes scaleIn {
-                            0% { transform: scale(0); opacity: 0; }
-                            60% { transform: scale(1.1); opacity: 1; }
-                            100% { transform: scale(1); opacity: 1; }
-                        }
-                        @keyframes winnerGlow {
-                            0% { box-shadow: 0 0 20px rgba(255, 215, 0, 0.5); }
-                            100% { box-shadow: 0 0 40px rgba(255, 215, 0, 0.8), 0 0 60px rgba(255, 215, 0, 0.3); }
-                        }
-                    `;
-                    document.head.appendChild(additionalStyle);
-
-                    // Play win sound after revealing winner
-                    setTimeout(() => {
-                        AudioManager.play('win');
-                        AnimationSystem.createConfetti();
-                    }, 1500);
-
-                    // Show modal after winner reveal animation
-                    setTimeout(() => {
-                        // Add to winners
-                        AppState.winners.push({
-                            name: winner,
-                            category: category,
-                            time: new Date().toISOString()
-                        });
-
-                        // Remove from participants
-                        AppState.participants.splice(winnerIndex, 1);
-
-                        // Show winner modal
-                        ModalSystem.showWinner(winner, category);
-
-                        // Reset UI
-                        AppState.spinning = false;
-                        const spinButton = DOM.select('#spinButton');
-
-                        spinButton.disabled = false;
-                        spinButton.innerHTML = '🎰 PUTAR RODA BERTUAH! 🍓';
-                        indicator.style.display = 'none';
-
-                        // Update state
-                        StateManager.updateUI();
-                        StateManager.save();
-                    }, 4000);
-
-                }, 4000); // 4 seconds for countdown + reveal
+                // Update state
+                StateManager.updateUI();
+                StateManager.save();
             }
         };
 
@@ -2051,7 +1967,7 @@
                 DOM.select('#winnerName').textContent = name;
                 DOM.select('#winnerCategory').textContent = category;
                 DOM.select('#winnerModal').classList.add('show');
-
+                
                 // Create confetti
                 AnimationSystem.createConfetti();
 
@@ -2219,7 +2135,7 @@
                             fps: 10,
                             qrbox: { width: 250, height: 250 }
                         });
-
+                        
                         this.qrScanner.render(
                             (decodedText) => this.onQRScanSuccess(decodedText),
                             (error) => console.log('QR scan error:', error)
@@ -2235,86 +2151,28 @@
 
             onQRScanSuccess(decodedText) {
                 console.log('QR Code detected:', decodedText);
-
+                
                 try {
                     // Try multiple formats
                     let participantData = null;
-
-                    // Format 1: Google Form / Attendance QR (JSON with various fields)
+                    
+                    // Format 1: JSON object
                     try {
                         const data = JSON.parse(decodedText);
-                        if (data.name || data.nama || data.full_name || data.participant_name) {
+                        if (data.name) {
                             participantData = {
-                                name: data.name || data.nama || data.full_name || data.participant_name,
-                                position: data.position || data.jawatan || data.job_title || data.role || '',
-                                district: data.district || data.daerah || data.area || data.region || '',
-                                ic: data.ic || data.nric || data.id_number || data.identity || '',
-                                phone: data.phone || data.telefon || data.mobile || data.contact || '',
-                                email: data.email || data.emel || '',
-                                department: data.department || data.jabatan || '',
-                                attendance_id: data.attendance_id || data.id || '',
-                                registration_time: data.registration_time || data.timestamp || new Date().toISOString()
+                                name: data.name,
+                                position: data.position || data.jawatan || '',
+                                district: data.district || data.daerah || '',
+                                ic: data.ic || data.nric || '',
+                                phone: data.phone || data.telefon || ''
                             };
                         }
                     } catch (e) {
                         // Not JSON, try other formats
                     }
-
-                    // Format 2: Google Form URL response
-                    if (!participantData && (decodedText.includes('forms.gle') || decodedText.includes('docs.google.com/forms'))) {
-                        try {
-                            const url = new URL(decodedText);
-                            const params = url.searchParams;
-
-                            // Extract from various Google Form parameter formats
-                            const possibleNameFields = ['entry.1234567890', 'name', 'nama', 'participant', 'full_name'];
-                            const possiblePositionFields = ['entry.0987654321', 'position', 'jawatan', 'job'];
-                            const possibleDistrictFields = ['entry.1122334455', 'district', 'daerah', 'area'];
-
-                            let name = '';
-                            let position = '';
-                            let district = '';
-
-                            // Try to find name
-                            for (const field of possibleNameFields) {
-                                if (params.get(field)) {
-                                    name = params.get(field);
-                                    break;
-                                }
-                            }
-
-                            // Try to find position
-                            for (const field of possiblePositionFields) {
-                                if (params.get(field)) {
-                                    position = params.get(field);
-                                    break;
-                                }
-                            }
-
-                            // Try to find district
-                            for (const field of possibleDistrictFields) {
-                                if (params.get(field)) {
-                                    district = params.get(field);
-                                    break;
-                                }
-                            }
-
-                            if (name) {
-                                participantData = {
-                                    name: name,
-                                    position: position,
-                                    district: district,
-                                    ic: '',
-                                    phone: '',
-                                    source: 'google_form_url'
-                                };
-                            }
-                        } catch (e) {
-                            console.log('Error parsing Google Form URL:', e);
-                        }
-                    }
-
-                    // Format 3: URL with parameters (general)
+                    
+                    // Format 2: URL with parameters
                     if (!participantData && decodedText.includes('?')) {
                         try {
                             const url = new URL(decodedText);
@@ -2332,8 +2190,8 @@
                             // Not a valid URL
                         }
                     }
-
-                    // Format 4: Pipe-separated values (Name|Position|District|IC|Phone)
+                    
+                    // Format 3: Pipe-separated values (Name|Position|District|IC|Phone)
                     if (!participantData && decodedText.includes('|')) {
                         const parts = decodedText.split('|');
                         if (parts.length >= 1 && parts[0].trim()) {
@@ -2346,8 +2204,8 @@
                             };
                         }
                     }
-
-                    // Format 5: Comma-separated values
+                    
+                    // Format 4: Comma-separated values
                     if (!participantData && decodedText.includes(',')) {
                         const parts = decodedText.split(',');
                         if (parts.length >= 1 && parts[0].trim()) {
@@ -2360,110 +2218,75 @@
                             };
                         }
                     }
-
-                    // Format 6: Attendance system format (special format for event attendance)
-                    if (!participantData && (decodedText.includes('attendance:') || decodedText.includes('kehadiran:'))) {
-                        const cleanText = decodedText.replace('attendance:', '').replace('kehadiran:', '').trim();
-                        const parts = cleanText.split('|');
-                        if (parts.length >= 1 && parts[0].trim()) {
-                            participantData = {
-                                name: parts[0].trim(),
-                                position: parts[1] ? parts[1].trim() : 'Peserta',
-                                district: parts[2] ? parts[2].trim() : 'JPV Perak',
-                                attendance_verified: true,
-                                source: 'attendance_system'
-                            };
-                        }
-                    }
-
-                    // Format 7: Plain text name
+                    
+                    // Format 5: Plain text name
                     if (!participantData) {
                         const name = decodedText.trim();
                         if (name && name.length > 1) {
                             participantData = {
                                 name: name,
-                                position: 'Peserta',
-                                district: 'JPV Perak',
+                                position: '',
+                                district: '',
                                 ic: '',
                                 phone: ''
                             };
                         }
                     }
-
+                    
                     if (participantData && participantData.name) {
                         this.registerFromQR(participantData);
                     } else {
-                        NotificationSystem.show('⚠️ QR code tidak mengandungi maklumat kehadiran yang sah!', 'error');
+                        NotificationSystem.show('⚠️ QR code tidak mengandungi maklumat nama yang sah!', 'error');
                     }
-
+                    
                 } catch (error) {
                     console.error('QR processing error:', error);
-                    NotificationSystem.show('❌ Gagal memproses QR code kehadiran!', 'error');
+                    NotificationSystem.show('❌ Gagal memproses QR code!', 'error');
                 }
             },
 
             registerFromQR(participantData) {
                 const name = participantData.name;
-
+                
                 // Check if participant already exists
                 if (AppState.participants.some(p => {
                     if (typeof p === 'string') return p === name;
                     return p.name === name;
                 })) {
-                    NotificationSystem.show('⚠️ Peserta sudah hadir dan didaftarkan!', 'error');
+                    NotificationSystem.show('⚠️ Peserta sudah wujud dalam senarai!', 'error');
                     return;
                 }
 
                 // Add participant (keep simple format for wheel compatibility)
                 AppState.participants.push(name);
-
-                // Store detailed attendance info separately
+                
+                // Store detailed info separately if needed (optional enhancement)
                 if (!AppState.participantDetails) {
                     AppState.participantDetails = {};
                 }
-                AppState.participantDetails[name] = {
-                    ...participantData,
-                    attendance_confirmed: true,
-                    registration_method: 'qr_attendance',
-                    qr_scan_time: new Date().toISOString()
-                };
-
+                AppState.participantDetails[name] = participantData;
+                
                 StateManager.updateUI();
                 StateManager.save();
-
-                // Create comprehensive success message
-                let successMsg = `🍓 ${name} berjaya didaftarkan dari QR kehadiran!`;
-                let detailsMsg = '\n✅ Status: Kehadiran Disahkan';
-
-                if (participantData.position && participantData.position !== 'Peserta') {
-                    detailsMsg += `\n📋 Jawatan: ${participantData.position}`;
+                
+                // Create success message with details
+                let successMsg = `🍓 ${name} berjaya didaftar melalui QR!`;
+                if (participantData.position) {
+                    successMsg += `\n📋 Jawatan: ${participantData.position}`;
                 }
-                if (participantData.district && participantData.district !== 'JPV Perak') {
-                    detailsMsg += `\n📍 Daerah: ${participantData.district}`;
+                if (participantData.district) {
+                    successMsg += `\n📍 Daerah: ${participantData.district}`;
                 }
-                if (participantData.department) {
-                    detailsMsg += `\n🏢 Jabatan: ${participantData.department}`;
-                }
-                if (participantData.attendance_id) {
-                    detailsMsg += `\n🆔 ID Kehadiran: ${participantData.attendance_id}`;
-                }
-
-                successMsg += detailsMsg;
-
-                NotificationSystem.show(successMsg, 'success', 5000);
+                
+                NotificationSystem.show(successMsg, 'success');
                 AudioManager.play('win');
                 AnimationSystem.createConfetti();
                 this.closeQR();
-
-                // Show additional confirmation
-                setTimeout(() => {
-                    NotificationSystem.show(`🎰 ${name} layak untuk Lucky Draw Strawberry!`, 'success');
-                }, 2000);
-
+                
                 // Auto redirect to participants page to show the new registration
                 setTimeout(() => {
                     NavigationSystem.showPage('participants');
-                }, 4000);
+                }, 2000);
             }
         };
 
@@ -2496,7 +2319,7 @@
                 AppState.participants.push(name); // Keep simple for wheel compatibility
                 StateManager.updateUI();
                 StateManager.save();
-
+                
                 NotificationSystem.show(`🍓 ${name} berjaya didaftar!`, 'success');
                 AudioManager.play('win');
                 AnimationSystem.createConfetti();
@@ -2522,7 +2345,7 @@
                             timestamp: new Date().toISOString(),
                             type: 'participant_registration'
                         }),
-                        url: `https://minikonvensyen2025.replit.app/?action=register&name=${encodeURIComponent(name)}&event=ppv_perak`,
+                        url: `https://minikonvensyen2025.replit.app/?action=register&name=${encodeURIComponent(name)}&event=ppv_jpv_perak`,
                         simple: name,
                         structured: `${name}|Peserta|JPV Perak|${new Date().toLocaleDateString('ms-MY')}`
                     };
@@ -2541,7 +2364,7 @@
                             <h4 style="margin-bottom: var(--space-6); text-align: center; color: var(--primary-400);">
                                 📱 QR Code untuk: <span style="color: var(--accent-400);">${name}</span>
                             </h4>
-
+                            
                             <div class="grid grid-2" style="gap: var(--space-4); margin-bottom: var(--space-6);">
                                 <div style="text-align: center;">
                                     <h5 style="margin-bottom: var(--space-3); color: var(--success-500);">📋 Format JSON (Disyorkan)</h5>
@@ -2553,7 +2376,7 @@
                                         ${qrDataFormats.json}
                                     </div>
                                 </div>
-
+                                
                                 <div style="text-align: center;">
                                     <h5 style="margin-bottom: var(--space-3); color: var(--primary-500);">🔗 Format URL</h5>
                                     <img src="${qrUrls.url}" 
@@ -2565,7 +2388,7 @@
                                     </div>
                                 </div>
                             </div>
-
+                            
                             <div style="text-align: center; margin-bottom: var(--space-4);">
                                 <button class="btn btn-secondary" onclick="QRCodeManager.downloadQR('${qrUrls.json}', '${name}')">
                                     📥 Muat Turun QR
@@ -2574,7 +2397,7 @@
                                     📤 Kongsi QR
                                 </button>
                             </div>
-
+                            
                             <div style="background: var(--glass-light); padding: var(--space-4); border-radius: var(--radius-md); border-left: 4px solid var(--accent-500);">
                                 <h6 style="color: var(--accent-400); margin-bottom: var(--space-2);">💡 Panduan Penggunaan:</h6>
                                 <ul style="color: var(--neutral-300); font-size: 0.9rem; margin: 0; padding-left: var(--space-4);">
