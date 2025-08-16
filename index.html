@@ -4,13 +4,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🎯 Mini Konvensyen Lucky Draw 2025</title>
+    <title>🎯 Mini Konvensyen Lucky Draw 2025 - Premium Edition</title>
     <meta name="description" content="Premium Lucky Draw System - Mini Konvensyen PPV JPV PERAK">
     <link rel="icon" href="https://www.jpvpk.gov.my/images/favicon.ico">
 
+    <!-- Premium Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Poppins:wght@300;400;600;800&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
 
     <style>
         :root {
@@ -59,40 +60,25 @@
             width: 100%;
             height: 100%;
             z-index: -2;
-            background: linear-gradient(45deg, 
-                var(--dark), 
-                var(--dark-light), 
-                var(--dark-medium), 
-                var(--dark)
-            );
-            background-size: 400% 400%;
-            animation: gradientShift 20s ease infinite;
-        }
-
-        .animated-bg::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
             background: 
+                linear-gradient(45deg, var(--dark) 0%, var(--dark-light) 25%, var(--dark-medium) 50%, var(--dark) 75%),
                 radial-gradient(circle at 20% 20%, rgba(255, 51, 102, 0.15) 0%, transparent 50%),
                 radial-gradient(circle at 80% 80%, rgba(255, 215, 0, 0.1) 0%, transparent 50%),
                 radial-gradient(circle at 50% 50%, rgba(255, 107, 157, 0.08) 0%, transparent 50%);
-            animation: pulseGlow 8s ease-in-out infinite;
+            background-size: 400% 400%, 100% 100%, 100% 100%, 100% 100%;
+            animation: gradientShift 20s ease infinite, pulseGlow 8s ease-in-out infinite;
         }
 
         @keyframes gradientShift {
-            0%, 100% { background-position: 0% 50%; }
-            25% { background-position: 100% 50%; }
-            50% { background-position: 100% 100%; }
-            75% { background-position: 0% 100%; }
+            0%, 100% { background-position: 0% 50%, 50% 50%, 50% 50%, 50% 50%; }
+            25% { background-position: 100% 50%, 50% 50%, 50% 50%, 50% 50%; }
+            50% { background-position: 100% 100%, 50% 50%, 50% 50%, 50% 50%; }
+            75% { background-position: 0% 100%, 50% 50%, 50% 50%, 50% 50%; }
         }
 
         @keyframes pulseGlow {
-            0%, 100% { opacity: 0.6; }
-            50% { opacity: 1; }
+            0%, 100% { opacity: 0.8; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.02); }
         }
 
         /* Floating Particles */
@@ -111,33 +97,33 @@
             background: var(--gold);
             border-radius: 50%;
             opacity: 0.7;
-            animation: floatUp 10s infinite linear;
+            animation: floatUp 12s infinite linear;
         }
 
         .particle:nth-child(even) {
             background: var(--primary);
-            animation-duration: 12s;
+            animation-duration: 15s;
         }
 
         .particle:nth-child(3n) {
             background: var(--tertiary);
-            animation-duration: 8s;
+            animation-duration: 10s;
         }
 
         @keyframes floatUp {
             0% {
-                transform: translateY(100vh) rotate(0deg);
+                transform: translateY(100vh) rotate(0deg) scale(0);
                 opacity: 0;
             }
-            10% { opacity: 0.7; }
-            90% { opacity: 0.7; }
+            10% { opacity: 0.7; transform: translateY(90vh) rotate(36deg) scale(1); }
+            90% { opacity: 0.7; transform: translateY(-10vh) rotate(324deg) scale(1); }
             100% {
-                transform: translateY(-100px) rotate(360deg);
+                transform: translateY(-20vh) rotate(360deg) scale(0);
                 opacity: 0;
             }
         }
 
-        /* Layout */
+        /* Container */
         .container {
             max-width: 1200px;
             margin: 0 auto;
@@ -153,18 +139,23 @@
             position: relative;
         }
 
+        .logo-container {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 2rem;
+        }
+
         .logo {
             width: 120px;
             height: 120px;
             border-radius: 50%;
-            margin: 0 auto 2rem;
-            display: block;
             box-shadow: var(--shadow-gold);
             border: 4px solid var(--glass-border);
             background: var(--glass);
             backdrop-filter: blur(20px);
             transition: var(--transition);
             animation: logoFloat 6s ease-in-out infinite;
+            object-fit: contain;
         }
 
         .logo:hover {
@@ -175,6 +166,31 @@
         @keyframes logoFloat {
             0%, 100% { transform: translateY(0px); }
             50% { transform: translateY(-10px); }
+        }
+
+        .logo-glow {
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            right: -20px;
+            bottom: -20px;
+            background: conic-gradient(
+                from 0deg,
+                var(--gold),
+                var(--primary),
+                var(--tertiary),
+                var(--secondary),
+                var(--gold)
+            );
+            border-radius: 50%;
+            z-index: -1;
+            animation: logoRotate 8s linear infinite;
+            opacity: 0.3;
+        }
+
+        @keyframes logoRotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
         }
 
         h1 {
@@ -198,8 +214,9 @@
             left: 0;
             right: 0;
             bottom: 0;
-            background: linear-gradient(135deg, transparent, rgba(255, 215, 0, 0.1), transparent);
+            background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.3), transparent);
             animation: shine 3s ease-in-out infinite;
+            pointer-events: none;
         }
 
         @keyframes titlePulse {
@@ -210,6 +227,17 @@
         @keyframes shine {
             0% { transform: translateX(-100%); }
             100% { transform: translateX(100%); }
+        }
+
+        .subtitle {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--gold);
+            opacity: 0.9;
+            margin-top: 1rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
         }
 
         /* Pages */
@@ -278,11 +306,16 @@
             transition: var(--transition);
             text-transform: uppercase;
             letter-spacing: 1.5px;
-            font-family: 'Poppins', sans-serif;
+            font-family: 'Rajdhani', sans-serif;
             position: relative;
             overflow: hidden;
             border: 1px solid rgba(255, 255, 255, 0.1);
             box-shadow: var(--shadow-glow);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
         }
 
         .btn::before, button::before {
@@ -319,6 +352,17 @@
             background: linear-gradient(135deg, #5a6578, #3d4758);
         }
 
+        .btn.gold {
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            color: var(--dark);
+            font-weight: 700;
+        }
+
+        .btn.gold:hover {
+            background: linear-gradient(135deg, var(--gold-light), var(--gold));
+            box-shadow: var(--shadow-gold);
+        }
+
         /* Form Elements */
         input, textarea {
             width: 100%;
@@ -345,12 +389,15 @@
             color: rgba(255, 255, 255, 0.5);
         }
 
-        /* Wheel */
+        /* Wheel Container */
         .wheel-container {
             position: relative;
             width: min(500px, 90vw);
             height: min(500px, 90vw);
             margin: 2rem auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
         .wheel-container::before {
@@ -384,17 +431,18 @@
             border-radius: 50%;
             box-shadow: var(--shadow-dark), inset 0 0 30px rgba(0, 0, 0, 0.5);
             transition: var(--transition);
+            background: var(--dark-light);
         }
 
-        /* Winner Announcement */
+        /* Winner Modal */
         .winner-modal {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0, 0, 0, 0.8);
-            backdrop-filter: blur(10px);
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(20px);
             z-index: 1000;
             display: flex;
             align-items: center;
@@ -420,6 +468,7 @@
             animation: winnerPop 0.8s var(--bounce);
             position: relative;
             overflow: hidden;
+            max-width: 90vw;
         }
 
         .winner-content::before {
@@ -457,16 +506,27 @@
             100% { transform: rotate(360deg); }
         }
 
+        .winner-emoji {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            animation: bounce 1s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
         .winner-name {
             font-family: 'Orbitron', monospace;
-            font-size: clamp(2rem, 6vw, 4rem);
+            font-size: clamp(1.5rem, 4vw, 3rem);
             font-weight: 900;
             background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 50%, var(--gold-dark) 100%);
             -webkit-background-clip: text;
             background-clip: text;
             -webkit-text-fill-color: transparent;
             color: transparent;
-            margin: 2rem 0;
+            margin: 1rem 0 2rem;
             animation: winnerNamePulse 2s ease-in-out infinite;
             position: relative;
             z-index: 1;
@@ -475,6 +535,85 @@
         @keyframes winnerNamePulse {
             0%, 100% { filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.6)); }
             50% { filter: drop-shadow(0 0 40px rgba(255, 215, 0, 1)); }
+        }
+
+        /* Button Grid */
+        .btn-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            width: 100%;
+            margin-top: 2rem;
+        }
+
+        /* Stats */
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 2rem 0;
+            padding: 1.5rem;
+            background: var(--glass);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--glass-border);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: 'Orbitron', monospace;
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--gold);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Winners List */
+        .winners-list {
+            list-style: none;
+            padding: 0;
+            max-height: 400px;
+            overflow-y: auto;
+            width: 100%;
+        }
+
+        .winners-list li {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-sm);
+            padding: 1rem 1.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .winners-list li:hover {
+            background: rgba(255, 215, 0, 0.1);
+            border-color: var(--gold);
+            transform: translateX(10px);
+        }
+
+        .winner-position {
+            background: var(--gold);
+            color: var(--dark);
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9rem;
         }
 
         /* Responsive */
@@ -492,39 +631,51 @@
                 padding: 1rem 2rem;
                 font-size: 0.9rem;
             }
+
+            .btn-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                flex-direction: column;
+                gap: 1rem;
+            }
         }
 
-        /* Button Grid */
-        .btn-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 1.5rem;
-            width: 100%;
-            margin-top: 2rem;
+        /* Confetti Animation */
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
         }
 
-        /* List Styles */
-        .winners-list {
-            list-style: none;
-            padding: 0;
-            max-height: 400px;
-            overflow-y: auto;
+        .confetti-piece {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            z-index: 1001;
+            pointer-events: none;
+            animation: confettiFall 3s linear forwards;
         }
 
-        .winners-list li {
-            background: var(--glass);
-            border: 1px solid var(--glass-border);
-            border-radius: var(--radius-sm);
-            padding: 1rem 1.5rem;
-            margin-bottom: 0.5rem;
-            font-weight: 600;
-            transition: var(--transition);
+        /* Loading Animation */
+        .loading-spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: var(--gold);
+            animation: spin 1s ease-in-out infinite;
         }
 
-        .winners-list li:hover {
-            background: rgba(255, 215, 0, 0.1);
-            border-color: var(--gold);
-            transform: translateX(10px);
+        @keyframes spin {
+            to { transform: rotate(360deg); }
         }
     </style>
 </head>
@@ -534,19 +685,40 @@
 
     <div class="container">
         <header>
-            <img class="logo" src="https://www.jpvpk.gov.my/images/2023/logo-jpvpk.png" alt="JPV Perak Logo">
+            <div class="logo-container">
+                <div class="logo-glow"></div>
+                <img class="logo" src="https://www.jpvpk.gov.my/images/2023/logo-jpvpk.png" alt="JPV Perak Logo" onerror="this.src='https://www.jpvpk.gov.my/images/favicon.ico'">
+            </div>
             <h1>Mini Konvensyen Lucky Draw</h1>
+            <div class="subtitle">Premium Edition 2025</div>
         </header>
 
         <!-- Main Menu -->
         <div id="menuPage" class="page active">
             <div class="card">
-                <h2 style="font-size: 2rem; margin-bottom: 1rem; color: var(--gold);">🎯 Selamat Datang</h2>
-                <p style="font-size: 1.2rem; margin-bottom: 2rem; opacity: 0.9;">Sistem Cabutan Bertuah Premium</p>
+                <h2 style="font-size: 2.5rem; margin-bottom: 1rem; color: var(--gold); font-family: 'Orbitron', monospace;">🎯 Selamat Datang</h2>
+                <p style="font-size: 1.3rem; margin-bottom: 2rem; opacity: 0.9; text-align: center;">Sistem Cabutan Bertuah Premium dengan Teknologi Terkini</p>
+                
+                <div class="stats">
+                    <div class="stat-item">
+                        <div class="stat-number" id="participantCount">0</div>
+                        <div class="stat-label">Peserta</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="winnerCount">0</div>
+                        <div class="stat-label">Pemenang</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="remainingCount">0</div>
+                        <div class="stat-label">Baki</div>
+                    </div>
+                </div>
+                
                 <div class="btn-grid">
-                    <button onclick="showPage('wheelPage')" class="btn">🎰 Mula Cabutan</button>
-                    <button onclick="showPage('participantsPage')" class="btn">👥 Tambah Peserta</button>
+                    <button onclick="showPage('wheelPage')" class="btn gold">🎰 Mula Cabutan</button>
+                    <button onclick="showPage('participantsPage')" class="btn">👥 Urus Peserta</button>
                     <button onclick="showPage('winnersPage')" class="btn">🏆 Lihat Pemenang</button>
+                    <button onclick="loadSampleData()" class="btn secondary">📝 Muat Data Contoh</button>
                 </div>
             </div>
         </div>
@@ -554,15 +726,22 @@
         <!-- Add Participants -->
         <div id="participantsPage" class="page">
             <div class="card">
-                <h2 style="color: var(--gold); margin-bottom: 2rem;">👥 Tambah Peserta</h2>
-                <input id="nameInput" placeholder="Masukkan nama peserta...">
-                <textarea id="bulkInput" placeholder="Atau masukkan senarai nama (satu per baris)..." rows="5"></textarea>
+                <h2 style="color: var(--gold); margin-bottom: 2rem; font-family: 'Orbitron', monospace;">👥 Pengurusan Peserta</h2>
+                
+                <input id="nameInput" placeholder="🧑‍💼 Masukkan nama peserta..." autocomplete="off">
+                <input id="districtInput" placeholder="🏛️ Daerah (opsional)..." autocomplete="off">
+                <textarea id="bulkInput" placeholder="📋 Atau masukkan senarai nama (satu per baris)..." rows="6"></textarea>
+                
                 <div class="btn-grid">
-                    <button onclick="addParticipants()" class="btn">➕ Tambah Peserta</button>
-                    <button onclick="showMenu()" class="btn secondary">⬅️ Kembali</button>
+                    <button onclick="addParticipants()" class="btn gold">➕ Tambah Peserta</button>
+                    <button onclick="clearAllParticipants()" class="btn secondary">🗑️ Kosongkan Semua</button>
+                    <button onclick="showMenu()" class="btn">⬅️ Kembali</button>
                 </div>
-                <div style="margin-top: 2rem;">
-                    <p style="opacity: 0.8;">Jumlah Peserta: <span id="participantCount" style="color: var(--gold); font-weight: bold;">0</span></p>
+
+                <div style="margin-top: 2rem; text-align: center;">
+                    <p style="opacity: 0.8; font-size: 1.1rem;">
+                        <span style="color: var(--gold); font-weight: bold;" id="participantCountText">0</span> peserta didaftarkan
+                    </p>
                 </div>
             </div>
         </div>
@@ -572,21 +751,36 @@
             <div class="wheel-container">
                 <canvas id="wheelCanvas" width="500" height="500"></canvas>
             </div>
-            <p style="font-size: 1.2rem; margin-bottom: 2rem;">🎲 Sedia untuk memutar roda?</p>
+            
+            <p style="font-size: 1.3rem; margin-bottom: 2rem; text-align: center; font-family: 'Rajdhani', sans-serif; font-weight: 600;">
+                🎲 Sedia untuk memutar roda bertuah?
+            </p>
+            
             <div class="btn-grid">
-                <button id="spinButton" onclick="spinWheel()" class="btn">🎰 Putar Roda!</button>
-                <button onclick="showMenu()" class="btn secondary">⬅️ Kembali</button>
+                <button id="spinButton" onclick="spinWheel()" class="btn gold" style="font-size: 1.2rem; padding: 1.5rem 3rem;">
+                    🎰 PUTAR RODA!
+                </button>
+                <button onclick="showMenu()" class="btn secondary">⬅️ Kembali ke Menu</button>
+            </div>
+
+            <div style="margin-top: 2rem; text-align: center; opacity: 0.8;">
+                <p>💡 Tip: Tekan <kbd style="background: var(--glass); padding: 4px 8px; border-radius: 4px;">SPACEBAR</kbd> untuk memutar roda</p>
             </div>
         </div>
 
         <!-- Winners Page -->
         <div id="winnersPage" class="page">
-            <div class="card">
-                <h2 style="color: var(--gold); margin-bottom: 2rem;">🏆 Senarai Pemenang</h2>
-                <ul id="winnersList" class="winners-list"></ul>
+            <div class="card" style="max-width: 800px;">
+                <h2 style="color: var(--gold); margin-bottom: 2rem; font-family: 'Orbitron', monospace;">🏆 Senarai Pemenang</h2>
+                
+                <div id="winnersContainer">
+                    <ul id="winnersList" class="winners-list"></ul>
+                </div>
+                
                 <div class="btn-grid">
-                    <button onclick="clearWinners()" class="btn secondary">🗑️ Kosongkan Senarai</button>
-                    <button onclick="showMenu()" class="btn secondary">⬅️ Kembali</button>
+                    <button onclick="exportWinners()" class="btn">📄 Export Senarai</button>
+                    <button onclick="clearWinners()" class="btn secondary">🗑️ Kosongkan Pemenang</button>
+                    <button onclick="showMenu()" class="btn">⬅️ Kembali</button>
                 </div>
             </div>
         </div>
@@ -595,19 +789,25 @@
     <!-- Winner Modal -->
     <div id="winnerModal" class="winner-modal">
         <div class="winner-content">
-            <h2 style="color: var(--gold); font-size: 2rem; margin-bottom: 1rem;">🎉 TAHNIAH! 🎉</h2>
+            <div class="winner-emoji">🎉</div>
+            <h2 style="color: var(--gold); font-size: 2rem; margin-bottom: 1rem; font-family: 'Rajdhani', sans-serif;">TAHNIAH!</h2>
             <div id="winnerName" class="winner-name">Winner Name</div>
-            <button onclick="closeWinnerModal()" class="btn">✨ Tutup</button>
+            <div id="winnerDistrict" style="font-size: 1.2rem; color: var(--gold-light); margin-bottom: 2rem;"></div>
+            <button onclick="closeWinnerModal()" class="btn gold">✨ Hebat! Tutup</button>
         </div>
     </div>
 
     <!-- Audio Elements -->
-    <audio id="spinSound" preload="auto">
-        <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYE" type="audio/wav">
+    <audio id="spinSound" preload="auto" loop>
+        <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1" type="audio/wav">
     </audio>
-    
+
     <audio id="winSound" preload="auto">
-        <source src="data:audio/wav;base64,UklGRnMJAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YU8JAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N" type="audio/wav">
+        <source src="data:audio/wav;base64,UklGRnMJAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YU8JAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1" type="audio/wav">
+    </audio>
+
+    <audio id="clickSound" preload="auto">
+        <source src="data:audio/wav;base64,UklGRpwAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YXgAAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeS" type="audio/wav">
     </audio>
 
     <script>
@@ -617,61 +817,98 @@
         let wheel;
         let isSpinning = false;
 
-        // Audio system
-        const playSound = (id) => {
+        // Audio system with fallback
+        const playSound = (soundId, options = {}) => {
             try {
-                const audio = document.getElementById(id);
+                const audio = document.getElementById(soundId);
                 if (audio) {
                     audio.currentTime = 0;
-                    audio.play().catch(console.log);
+                    if (options.volume) audio.volume = options.volume;
+                    audio.play().catch(() => console.log('Audio not available'));
                 }
             } catch (e) {
-                console.log('Audio not available');
+                console.log('Sound not available');
             }
         };
 
-        // Page navigation
+        // Page navigation with smooth transitions
         function showPage(pageId) {
-            playSound('clickSound');
-            document.querySelectorAll('.page').forEach(page => {
-                page.classList.remove('active');
-            });
-            document.getElementById(pageId).classList.add('active');
+            playSound('clickSound', { volume: 0.3 });
+            
+            // Fade out current page
+            const currentPage = document.querySelector('.page.active');
+            if (currentPage) {
+                currentPage.style.opacity = '0';
+                currentPage.style.transform = 'translateY(-20px)';
+                
+                setTimeout(() => {
+                    currentPage.classList.remove('active');
+                    
+                    // Fade in new page
+                    const newPage = document.getElementById(pageId);
+                    newPage.classList.add('active');
+                    
+                    setTimeout(() => {
+                        newPage.style.opacity = '1';
+                        newPage.style.transform = 'translateY(0)';
+                    }, 50);
+                }, 300);
+            }
             
             if (pageId === 'wheelPage') {
-                setTimeout(() => buildWheel(), 300);
+                setTimeout(() => buildWheel(), 400);
             }
-            updateParticipantCount();
+            
+            updateStats();
         }
 
         function showMenu() {
             showPage('menuPage');
         }
 
+        // Statistics updates
+        function updateStats() {
+            document.getElementById('participantCount').textContent = participants.length;
+            document.getElementById('winnerCount').textContent = winners.length;
+            document.getElementById('remainingCount').textContent = Math.max(0, participants.length);
+            
+            const participantCountText = document.getElementById('participantCountText');
+            if (participantCountText) {
+                participantCountText.textContent = participants.length;
+            }
+        }
+
         // Participant management
         function addParticipants() {
             const nameInput = document.getElementById('nameInput');
+            const districtInput = document.getElementById('districtInput');
             const bulkInput = document.getElementById('bulkInput');
             
             let added = false;
             
+            // Single participant
             if (nameInput.value.trim()) {
                 participants.push({
                     name: nameInput.value.trim(),
+                    district: districtInput.value.trim() || '',
                     id: Date.now() + Math.random()
                 });
                 nameInput.value = '';
+                districtInput.value = '';
                 added = true;
             }
             
+            // Bulk participants
             if (bulkInput.value.trim()) {
-                const names = bulkInput.value.split('\n')
-                    .map(name => name.trim())
-                    .filter(name => name.length > 0);
+                const lines = bulkInput.value.split('\n')
+                    .map(line => line.trim())
+                    .filter(line => line.length > 0);
                 
-                names.forEach(name => {
+                lines.forEach(line => {
+                    const parts = line.split('|').map(p => p.trim());
                     participants.push({
-                        name: name,
+                        name: parts[0],
+                        district: parts[1] || '',
                         id: Date.now() + Math.random()
                     });
                 });
@@ -681,128 +918,246 @@
             }
             
             if (added) {
-                updateParticipantCount();
-                createConfetti();
+                updateStats();
+                createSuccessConfetti();
+                playSound('clickSound', { volume: 0.5 });
+                
+                // Show success message
+                showToast(`✅ ${participants.length} peserta berjaya ditambah!`);
+            } else {
+                showToast('⚠️ Sila masukkan nama peserta');
             }
         }
 
-        function updateParticipantCount() {
-            const countEl = document.getElementById('participantCount');
-            if (countEl) {
-                countEl.textContent = participants.length;
+        function clearAllParticipants() {
+            if (confirm('⚠️ Adakah anda pasti mahu padam SEMUA peserta?\n\nTindakan ini tidak boleh dibatalkan.')) {
+                participants = [];
+                updateStats();
+                showToast('🗑️ Semua peserta telah dipadamkan');
+                playSound('clickSound');
             }
         }
 
-        // Wheel system
-        class SpinningWheel {
+        function loadSampleData() {
+            if (participants.length > 0 && !confirm('Data peserta sudah wujud. Adakah anda mahu menggantikannya?')) {
+                return;
+            }
+            
+            participants = [
+                { name: 'Ahmad bin Ali', district: 'Ipoh', id: 1 },
+                { name: 'Siti Nurhaliza bt Ahmad', district: 'Taiping', id: 2 },
+                { name: 'Mohammad Rahman bin Ibrahim', district: 'Kuala Kangsar', id: 3 },
+                { name: 'Fatimah Zahra bt Hassan', district: 'Teluk Intan', id: 4 },
+                { name: 'Hassan Abdullah bin Omar', district: 'Parit Buntar', id: 5 },
+                { name: 'Nurul Ain bt Mahmud', district: 'Batu Gajah', id: 6 },
+                { name: 'Azman bin Yusof', district: 'Lumut', id: 7 },
+                { name: 'Zarina bt Ahmad', district: 'Manjung', id: 8 }
+            ];
+            
+            updateStats();
+            createSuccessConfetti();
+            showToast(`📝 ${participants.length} peserta contoh telah dimuat!`);
+            playSound('clickSound', { volume: 0.7 });
+        }
+
+        // Advanced spinning wheel class
+        class PremiumSpinningWheel {
             constructor(canvas, participants) {
                 this.canvas = canvas;
                 this.ctx = canvas.getContext('2d');
                 this.participants = participants || [];
                 this.angle = 0;
-                this.colors = ['#ff3366', '#cc0033', '#ff6b9d', '#ffd700', '#ffeb3b'];
+                this.colors = [
+                    '#ff3366', '#cc0033', '#ff6b9d', '#ffd700', 
+                    '#ffeb3b', '#ff9800', '#e91e63', '#9c27b0'
+                ];
             }
 
             draw() {
                 const ctx = this.ctx;
                 const centerX = this.canvas.width / 2;
                 const centerY = this.canvas.height / 2;
-                const radius = Math.min(centerX, centerY) - 10;
+                const radius = Math.min(centerX, centerY) - 20;
                 
+                // Clear canvas
                 ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
                 
                 if (this.participants.length === 0) {
-                    // Draw empty wheel
-                    ctx.beginPath();
-                    ctx.arc(centerX, centerY, radius, 0, 2 * Math.PI);
-                    ctx.fillStyle = '#1a1a2e';
-                    ctx.fill();
-                    ctx.strokeStyle = '#ffd700';
-                    ctx.lineWidth = 4;
-                    ctx.stroke();
-                    
-                    ctx.fillStyle = '#ffffff';
-                    ctx.font = 'bold 24px Poppins';
-                    ctx.textAlign = 'center';
-                    ctx.fillText('Tambah Peserta', centerX, centerY);
+                    this.drawEmptyWheel(ctx, centerX, centerY, radius);
                     return;
                 }
                 
                 const arc = (2 * Math.PI) / this.participants.length;
                 
+                // Draw segments
                 this.participants.forEach((participant, i) => {
                     const startAngle = i * arc + this.angle;
                     const endAngle = (i + 1) * arc + this.angle;
                     
-                    // Draw segment
+                    // Segment background
                     ctx.beginPath();
                     ctx.moveTo(centerX, centerY);
                     ctx.arc(centerX, centerY, radius, startAngle, endAngle);
                     ctx.closePath();
-                    ctx.fillStyle = this.colors[i % this.colors.length];
+                    
+                    // Gradient fill
+                    const gradient = ctx.createRadialGradient(centerX, centerY, 0, centerX, centerY, radius);
+                    gradient.addColorStop(0, this.colors[i % this.colors.length]);
+                    gradient.addColorStop(1, this.adjustBrightness(this.colors[i % this.colors.length], -30));
+                    
+                    ctx.fillStyle = gradient;
                     ctx.fill();
+                    
+                    // Border
                     ctx.strokeStyle = '#ffffff';
-                    ctx.lineWidth = 2;
+                    ctx.lineWidth = 3;
                     ctx.stroke();
                     
-                    // Draw text
-                    ctx.save();
-                    ctx.translate(centerX, centerY);
-                    ctx.rotate(startAngle + arc / 2);
-                    ctx.fillStyle = '#ffffff';
-                    ctx.font = 'bold 16px Poppins';
-                    ctx.textAlign = 'right';
-                    ctx.shadowColor = 'rgba(0, 0, 0, 0.5)';
-                    ctx.shadowBlur = 4;
-                    
-                    const text = participant.name.length > 15 ? 
-                        participant.name.substring(0, 15) + '...' : 
-                        participant.name;
-                    
-                    ctx.fillText(text, radius - 20, 5);
-                    ctx.restore();
+                    // Text
+                    this.drawText(ctx, participant, centerX, centerY, radius, startAngle + arc / 2);
                 });
                 
-                // Draw center circle
+                // Center circle
+                this.drawCenter(ctx, centerX, centerY);
+                
+                // Pointer
+                this.drawPointer(ctx, centerX, centerY, radius);
+            }
+
+            drawEmptyWheel(ctx, centerX, centerY, radius) {
+                // Empty wheel background
+                const gradient = ctx.createRadialGradient(centerX, centerY, 0, centerX, centerY, radius);
+                gradient.addColorStop(0, '#1a1a2e');
+                gradient.addColorStop(1, '#0a0a1a');
+                
                 ctx.beginPath();
-                ctx.arc(centerX, centerY, 30, 0, 2 * Math.PI);
-                ctx.fillStyle = '#ffd700';
+                ctx.arc(centerX, centerY, radius, 0, 2 * Math.PI);
+                ctx.fillStyle = gradient;
                 ctx.fill();
-                ctx.strokeStyle = '#ffffff';
+                ctx.strokeStyle = '#ffd700';
                 ctx.lineWidth = 4;
                 ctx.stroke();
                 
-                // Draw pointer
+                // Empty message
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 24px Orbitron';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('Tambah Peserta', centerX, centerY - 10);
+                ctx.font = '16px Poppins';
+                ctx.fillText('untuk mula', centerX, centerY + 15);
+            }
+
+            drawText(ctx, participant, centerX, centerY, radius, angle) {
+                ctx.save();
+                ctx.translate(centerX, centerY);
+                ctx.rotate(angle);
+                
+                ctx.fillStyle = '#ffffff';
+                ctx.strokeStyle = '#000000';
+                ctx.lineWidth = 1;
+                ctx.font = 'bold 14px Poppins';
+                ctx.textAlign = 'right';
+                ctx.textBaseline = 'middle';
+                
+                // Shadow for better readability
+                ctx.shadowColor = 'rgba(0, 0, 0, 0.8)';
+                ctx.shadowBlur = 4;
+                ctx.shadowOffsetX = 1;
+                ctx.shadowOffsetY = 1;
+                
+                const name = participant.name.length > 20 ? 
+                    participant.name.substring(0, 20) + '...' : 
+                    participant.name;
+                
+                ctx.fillText(name, radius - 30, -8);
+                
+                if (participant.district) {
+                    ctx.font = '10px Poppins';
+                    ctx.fillStyle = '#ffd700';
+                    ctx.fillText(participant.district, radius - 30, 8);
+                }
+                
+                ctx.restore();
+            }
+
+            drawCenter(ctx, centerX, centerY) {
+                // Outer ring
                 ctx.beginPath();
-                ctx.moveTo(centerX + radius + 10, centerY);
-                ctx.lineTo(centerX + radius - 20, centerY - 15);
-                ctx.lineTo(centerX + radius - 20, centerY + 15);
-                ctx.closePath();
-                ctx.fillStyle = '#ffd700';
+                ctx.arc(centerX, centerY, 40, 0, 2 * Math.PI);
+                const gradient = ctx.createRadialGradient(centerX, centerY, 0, centerX, centerY, 40);
+                gradient.addColorStop(0, '#ffd700');
+                gradient.addColorStop(1, '#ffb300');
+                ctx.fillStyle = gradient;
                 ctx.fill();
                 ctx.strokeStyle = '#ffffff';
-                ctx.lineWidth = 2;
+                ctx.lineWidth = 3;
+                ctx.stroke();
+                
+                // Inner circle
+                ctx.beginPath();
+                ctx.arc(centerX, centerY, 25, 0, 2 * Math.PI);
+                ctx.fillStyle = '#0a0a1a';
+                ctx.fill();
+                
+                // Logo or text
+                ctx.fillStyle = '#ffd700';
+                ctx.font = 'bold 16px Orbitron';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('JPV', centerX, centerY);
+            }
+
+            drawPointer(ctx, centerX, centerY, radius) {
+                ctx.beginPath();
+                ctx.moveTo(centerX + radius + 20, centerY);
+                ctx.lineTo(centerX + radius - 15, centerY - 20);
+                ctx.lineTo(centerX + radius - 15, centerY + 20);
+                ctx.closePath();
+                
+                const gradient = ctx.createLinearGradient(
+                    centerX + radius - 15, centerY - 20,
+                    centerX + radius + 20, centerY + 20
+                );
+                gradient.addColorStop(0, '#ffd700');
+                gradient.addColorStop(1, '#ff3366');
+                
+                ctx.fillStyle = gradient;
+                ctx.fill();
+                ctx.strokeStyle = '#ffffff';
+                ctx.lineWidth = 3;
                 ctx.stroke();
             }
 
-            spin() {
+            adjustBrightness(hex, amount) {
+                const num = parseInt(hex.replace('#', ''), 16);
+                const amt = Math.round(2.55 * amount);
+                const R = (num >> 16) + amt;
+                const G = (num >> 8 & 0x00FF) + amt;
+                const B = (num & 0x0000FF) + amt;
+                return '#' + (0x1000000 + (R < 255 ? R < 1 ? 0 : R : 255) * 0x10000 +
+                    (G < 255 ? G < 1 ? 0 : G : 255) * 0x100 +
+                    (B < 255 ? B < 1 ? 0 : B : 255)).toString(16).slice(1);
+            }
+
+            async spin() {
                 if (this.participants.length === 0) return null;
                 
-                const spins = 5 + Math.random() * 5;
+                const spins = 5 + Math.random() * 5; // 5-10 full rotations
                 const finalAngle = Math.random() * Math.PI * 2;
                 const totalRotation = spins * Math.PI * 2 + finalAngle;
                 
                 return new Promise((resolve) => {
                     const startTime = Date.now();
-                    const duration = 4000;
+                    const duration = 4000; // 4 seconds
                     const startAngle = this.angle;
                     
                     const animate = () => {
                         const elapsed = Date.now() - startTime;
                         const progress = Math.min(elapsed / duration, 1);
                         
-                        // Easing function
-                        const easeOut = 1 - Math.pow(1 - progress, 3);
+                        // Advanced easing function
+                        const easeOut = 1 - Math.pow(1 - progress, 4);
                         
                         this.angle = startAngle + totalRotation * easeOut;
                         this.draw();
@@ -810,10 +1165,11 @@
                         if (progress < 1) {
                             requestAnimationFrame(animate);
                         } else {
-                            // Determine winner
+                            // Calculate winner
                             const normalizedAngle = (2 * Math.PI - (this.angle % (2 * Math.PI))) % (2 * Math.PI);
                             const arc = (2 * Math.PI) / this.participants.length;
                             const winnerIndex = Math.floor(normalizedAngle / arc);
+                            
                             resolve(this.participants[winnerIndex]);
                         }
                     };
@@ -827,13 +1183,13 @@
             const canvas = document.getElementById('wheelCanvas');
             if (!canvas) return;
             
-            wheel = new SpinningWheel(canvas, participants);
+            wheel = new PremiumSpinningWheel(canvas, participants);
             wheel.draw();
         }
 
         async function spinWheel() {
             if (participants.length === 0) {
-                alert('Sila tambah peserta terlebih dahulu!');
+                showToast('⚠️ Sila tambah peserta terlebih dahulu!');
                 return;
             }
             
@@ -842,62 +1198,89 @@
             isSpinning = true;
             const spinButton = document.getElementById('spinButton');
             spinButton.disabled = true;
-            spinButton.textContent = 'Berputar...';
+            spinButton.innerHTML = '<span class="loading-spinner"></span> Berputar...';
             
-            playSound('spinSound');
+            playSound('spinSound', { volume: 0.6 });
             
             try {
                 const winner = await wheel.spin();
                 
                 if (winner) {
+                    // Stop spin sound
+                    const spinSound = document.getElementById('spinSound');
+                    if (spinSound) spinSound.pause();
+                    
                     // Remove winner from participants
                     participants = participants.filter(p => p.id !== winner.id);
-                    winners.push(winner);
+                    winners.push({
+                        ...winner,
+                        timestamp: new Date().toLocaleString('ms-MY'),
+                        position: winners.length + 1
+                    });
                     
                     setTimeout(() => {
                         showWinnerModal(winner);
-                        createAdvancedConfetti();
-                        playSound('winSound');
+                        createWinnerConfetti();
+                        playSound('winSound', { volume: 0.8 });
+                        
+                        // Vibration for mobile
+                        if (navigator.vibrate) {
+                            navigator.vibrate([200, 100, 200, 100, 200]);
+                        }
                     }, 500);
                 }
             } catch (error) {
                 console.error('Spin error:', error);
+                showToast('❌ Ralat semasa memutar roda');
             } finally {
                 isSpinning = false;
                 spinButton.disabled = false;
-                spinButton.textContent = '🎰 Putar Roda!';
+                spinButton.innerHTML = '🎰 PUTAR RODA!';
                 buildWheel();
+                updateStats();
             }
         }
 
-        // Winner modal
+        // Winner modal functions
         function showWinnerModal(winner) {
             const modal = document.getElementById('winnerModal');
             const nameEl = document.getElementById('winnerName');
+            const districtEl = document.getElementById('winnerDistrict');
             
             nameEl.textContent = winner.name;
+            districtEl.textContent = winner.district ? `📍 ${winner.district}` : '';
+            
             modal.classList.add('active');
         }
 
         function closeWinnerModal() {
             const modal = document.getElementById('winnerModal');
             modal.classList.remove('active');
+            playSound('clickSound');
         }
 
-        // Winners page
+        // Winners management
         function showWinnersList() {
             showPage('winnersPage');
+            updateWinnersList();
+        }
+
+        function updateWinnersList() {
             const list = document.getElementById('winnersList');
             list.innerHTML = '';
             
             if (winners.length === 0) {
-                list.innerHTML = '<li style="text-align: center; opacity: 0.7;">Belum ada pemenang</li>';
+                list.innerHTML = '<li style="text-align: center; opacity: 0.7; border: 2px dashed var(--glass-border);">🏆 Belum ada pemenang</li>';
             } else {
                 winners.forEach((winner, index) => {
                     const li = document.createElement('li');
                     li.innerHTML = `
-                        <span style="color: var(--gold); font-weight: bold;">#${index + 1}</span> 
-                        ${winner.name}
+                        <div class="winner-position">${index + 1}</div>
+                        <div style="flex: 1;">
+                            <div style="font-size: 1.1rem; font-weight: bold;">${winner.name}</div>
+                            ${winner.district ? `<div style="font-size: 0.9rem; opacity: 0.8; color: var(--gold);">📍 ${winner.district}</div>` : ''}
+                            <div style="font-size: 0.8rem; opacity: 0.6;">🕒 ${winner.timestamp}</div>
+                        </div>
                     `;
                     list.appendChild(li);
                 });
@@ -905,67 +1288,86 @@
         }
 
         function clearWinners() {
-            if (confirm('Adakah anda pasti mahu kosongkan senarai pemenang?')) {
+            if (confirm('⚠️ Adakah anda pasti mahu kosongkan senarai pemenang?\n\nTindakan ini tidak boleh dibatalkan.')) {
                 winners = [];
-                showWinnersList();
+                updateWinnersList();
+                updateStats();
+                showToast('🗑️ Senarai pemenang telah dikosongkan');
             }
         }
 
-        // Confetti effects
-        function createConfetti() {
-            const colors = ['#ffd700', '#ff3366', '#cc0033', '#ff6b9d', '#ffeb3b'];
+        function exportWinners() {
+            if (winners.length === 0) {
+                showToast('⚠️ Tiada pemenang untuk diexport');
+                return;
+            }
             
-            for (let i = 0; i < 50; i++) {
+            let csvContent = "data:text/csv;charset=utf-8,";
+            csvContent += "No,Nama,Daerah,Masa\n";
+            
+            winners.forEach((winner, index) => {
+                csvContent += `${index + 1},"${winner.name}","${winner.district || ''}","${winner.timestamp}"\n`;
+            });
+            
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", `pemenang_lucky_draw_${new Date().toISOString().split('T')[0]}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            showToast('📄 Senarai pemenang telah diexport!');
+        }
+
+        // Enhanced confetti effects
+        function createSuccessConfetti() {
+            const colors = ['#ffd700', '#ffeb3b', '#ff3366', '#00ff88'];
+            
+            for (let i = 0; i < 30; i++) {
                 setTimeout(() => {
                     const confetti = document.createElement('div');
-                    confetti.style.position = 'fixed';
+                    confetti.className = 'confetti-piece';
                     confetti.style.left = Math.random() * 100 + 'vw';
-                    confetti.style.top = '-10px';
-                    confetti.style.width = Math.random() * 8 + 4 + 'px';
-                    confetti.style.height = confetti.style.width;
                     confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
-                    confetti.style.borderRadius = '50%';
-                    confetti.style.zIndex = '1001';
-                    confetti.style.pointerEvents = 'none';
-                    confetti.style.animation = `confettiFall ${Math.random() * 3 + 2}s linear forwards`;
+                    confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                    confetti.style.animationDelay = Math.random() * 2 + 's';
                     
                     document.body.appendChild(confetti);
                     
-                    setTimeout(() => {
-                        confetti.remove();
-                    }, 5000);
+                    setTimeout(() => confetti.remove(), 5000);
                 }, i * 50);
             }
         }
 
-        function createAdvancedConfetti() {
-            createConfetti();
+        function createWinnerConfetti() {
+            const colors = ['#ffd700', '#ff3366', '#ff6b9d', '#ffeb3b'];
+            const shapes = ['🎉', '🎊', '⭐', '🏆', '✨'];
             
-            // Additional burst effect
-            setTimeout(() => {
-                for (let i = 0; i < 30; i++) {
-                    setTimeout(() => {
-                        const star = document.createElement('div');
-                        star.innerHTML = '⭐';
-                        star.style.position = 'fixed';
-                        star.style.left = Math.random() * 100 + 'vw';
-                        star.style.top = '-20px';
-                        star.style.fontSize = Math.random() * 20 + 15 + 'px';
-                        star.style.zIndex = '1001';
-                        star.style.pointerEvents = 'none';
-                        star.style.animation = `confettiFall ${Math.random() * 4 + 3}s linear forwards`;
-                        
-                        document.body.appendChild(star);
-                        
-                        setTimeout(() => {
-                            star.remove();
-                        }, 7000);
-                    }, i * 100);
-                }
-            }, 1000);
+            // Regular confetti
+            createSuccessConfetti();
+            
+            // Special emoji confetti
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const emoji = document.createElement('div');
+                    emoji.innerHTML = shapes[Math.floor(Math.random() * shapes.length)];
+                    emoji.style.position = 'fixed';
+                    emoji.style.left = Math.random() * 100 + 'vw';
+                    emoji.style.top = '-50px';
+                    emoji.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                    emoji.style.zIndex = '1001';
+                    emoji.style.pointerEvents = 'none';
+                    emoji.style.animation = `confettiFall ${Math.random() * 4 + 3}s linear forwards`;
+                    
+                    document.body.appendChild(emoji);
+                    
+                    setTimeout(() => emoji.remove(), 7000);
+                }, i * 100);
+            }
         }
 
-        // Floating particles
+        // Floating particles system
         function createFloatingParticles() {
             const container = document.getElementById('particles');
             
@@ -977,7 +1379,7 @@
                 particle.style.width = size + 'px';
                 particle.style.height = size + 'px';
                 particle.style.left = Math.random() * 100 + '%';
-                particle.style.animationDuration = (Math.random() * 8 + 10) + 's';
+                particle.style.animationDuration = (Math.random() * 8 + 12) + 's';
                 particle.style.animationDelay = Math.random() * 2 + 's';
                 
                 container.appendChild(particle);
@@ -986,62 +1388,166 @@
                     if (particle.parentNode) {
                         particle.remove();
                     }
-                }, 18000);
+                }, 20000);
             }
             
             // Create initial particles
-            for (let i = 0; i < 15; i++) {
-                setTimeout(() => createParticle(), i * 200);
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => createParticle(), i * 300);
             }
             
             // Continue creating particles
-            setInterval(createParticle, 2000);
+            setInterval(createParticle, 3000);
         }
 
-        // Add confetti animation styles
-        const style = document.createElement('style');
-        style.textContent = `
-            @keyframes confettiFall {
-                to {
-                    transform: translateY(100vh) rotate(720deg);
-                    opacity: 0;
-                }
+        // Toast notifications
+        function showToast(message) {
+            // Remove existing toasts
+            const existingToasts = document.querySelectorAll('.toast');
+            existingToasts.forEach(toast => toast.remove());
+            
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.innerHTML = message;
+            toast.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: var(--glass);
+                backdrop-filter: blur(20px);
+                border: 1px solid var(--glass-border);
+                color: var(--white);
+                padding: 1rem 1.5rem;
+                border-radius: var(--radius-md);
+                font-family: 'Poppins', sans-serif;
+                font-weight: 600;
+                z-index: 1002;
+                box-shadow: var(--shadow-glow);
+                animation: toastSlideIn 0.3s ease-out;
+                max-width: 350px;
+                word-wrap: break-word;
+            `;
+            
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.animation = 'toastSlideOut 0.3s ease-in forwards';
+                setTimeout(() => toast.remove(), 300);
+            }, 4000);
+        }
+
+        // Add toast animations to CSS
+        const toastStyles = document.createElement('style');
+        toastStyles.textContent = `
+            @keyframes toastSlideIn {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            @keyframes toastSlideOut {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(100%); opacity: 0; }
             }
         `;
-        document.head.appendChild(style);
-
-        // Initialize
-        window.addEventListener('load', () => {
-            buildWheel();
-            createFloatingParticles();
-            updateParticipantCount();
-            
-            // Add sample participants for demo
-            if (participants.length === 0) {
-                participants = [
-                    { name: 'Ahmad bin Ali', id: 1 },
-                    { name: 'Siti Nurhaliza', id: 2 },
-                    { name: 'Mohammad Rahman', id: 3 },
-                    { name: 'Fatimah Zahra', id: 4 },
-                    { name: 'Hassan Abdullah', id: 5 }
-                ];
-                updateParticipantCount();
-            }
-        });
+        document.head.appendChild(toastStyles);
 
         // Keyboard shortcuts
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter' && document.activeElement.id === 'nameInput') {
-                addParticipants();
+            if (e.key === 'Enter') {
+                if (document.activeElement.id === 'nameInput' || 
+                    document.activeElement.id === 'districtInput' || 
+                    document.activeElement.id === 'bulkInput') {
+                    addParticipants();
+                }
             }
+            
             if (e.key === 'Escape') {
                 closeWinnerModal();
             }
+            
             if (e.key === ' ' && document.querySelector('.page.active').id === 'wheelPage') {
                 e.preventDefault();
                 spinWheel();
             }
+            
+            // Navigation shortcuts
+            if (e.ctrlKey || e.metaKey) {
+                switch (e.key) {
+                    case '1':
+                        e.preventDefault();
+                        showMenu();
+                        break;
+                    case '2':
+                        e.preventDefault();
+                        showPage('participantsPage');
+                        break;
+                    case '3':
+                        e.preventDefault();
+                        showPage('wheelPage');
+                        break;
+                    case '4':
+                        e.preventDefault();
+                        showPage('winnersPage');
+                        break;
+                }
+            }
         });
+
+        // Initialize application
+        window.addEventListener('load', () => {
+            buildWheel();
+            createFloatingParticles();
+            updateStats();
+            
+            // Show welcome toast
+            setTimeout(() => {
+                showToast('🎯 Selamat datang ke Lucky Draw Premium!');
+            }, 1000);
+        });
+
+        // Handle page visibility changes
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                // Pause sounds when page is hidden
+                const spinSound = document.getElementById('spinSound');
+                if (spinSound && !spinSound.paused) {
+                    spinSound.pause();
+                }
+            }
+        });
+
+        // Auto-save participants to localStorage
+        function saveToLocalStorage() {
+            localStorage.setItem('luckydraw_participants', JSON.stringify(participants));
+            localStorage.setItem('luckydraw_winners', JSON.stringify(winners));
+        }
+
+        function loadFromLocalStorage() {
+            try {
+                const savedParticipants = localStorage.getItem('luckydraw_participants');
+                const savedWinners = localStorage.getItem('luckydraw_winners');
+                
+                if (savedParticipants) {
+                    participants = JSON.parse(savedParticipants);
+                }
+                
+                if (savedWinners) {
+                    winners = JSON.parse(savedWinners);
+                }
+            } catch (error) {
+                console.log('Error loading from localStorage:', error);
+            }
+        }
+
+        // Save data when participants or winners change
+        const originalPush = participants.push;
+        participants.push = function() {
+            originalPush.apply(this, arguments);
+            saveToLocalStorage();
+            return this.length;
+        };
+
+        // Load saved data on startup
+        loadFromLocalStorage();
     </script>
 </body>
 </html>
