@@ -1003,7 +1003,7 @@
             <div class="nav-buttons">
                 <button class="btn btn-ghost" onclick="showPage('intro')">🏠 Utama</button>
                 <button class="btn btn-ghost" onclick="showPage('agenda')">📅 Agenda</button>
-                <button class="btn" onclick="showAdminLoginModal()">🔐 Admin</button>
+                <button class="btn" onclick="showAdminLogin()">🔐 Admin</button>
             </div>
         </div>
 
@@ -1484,7 +1484,7 @@
         }
 
         // Admin login
-        function showAdminLoginModal() {
+        function showAdminLogin() {
             const formHtml = `
                 <form onsubmit="handleAdminLogin(event)">
                     <p style="text-align:left; margin-bottom: 20px; color: var(--cream);">🍓 Masukkan kelayakan admin strawberry:</p>
