@@ -1055,18 +1055,19 @@
                         <div style="text-align: center;">
                             <div style="font-size: 4rem; margin-bottom: var(--space-4);">📱</div>
                             <h4 style="font-size: 1.5rem; font-weight: 700; margin-bottom: var(--space-4); color: var(--success-500);">
-                                IMBAS QR CODE
+                                IMBAS QR PENDAFTARAN
                             </h4>
                             <p style="color: var(--neutral-300); margin-bottom: var(--space-4);">
-                                Pendaftaran pantas dengan QR Code
+                                Imbas QR Code kehadiran untuk Lucky Draw
                             </p>
                             <div style="font-size: 0.9rem; color: var(--neutral-400); margin-bottom: var(--space-6);">
-                                ✅ Format JSON, URL, Teks<br>
-                                ✅ Auto-detect nama peserta<br>
-                                ✅ Daftar terus ke sistem
+                                🍓 QR Code Kehadiran Rasmi<br>
+                                ✅ Data Google Form<br>
+                                ✅ Import terus ke Lucky Draw<br>
+                                ✅ Nama & maklumat lengkap
                             </div>
                             <div class="btn btn-secondary btn-large" style="pointer-events: none;">
-                                📱 Imbas QR Sekarang
+                                📱 Imbas QR Kehadiran
                             </div>
                         </div>
                     </div>
@@ -1410,7 +1411,7 @@
             <div id="qrSection">
                 <div class="mb-6" style="text-align: center;">
                     <p style="color: var(--neutral-300); margin-bottom: var(--space-4);">
-                        Imbas QR Code untuk pendaftaran pantas
+                        Imbas QR Code kehadiran untuk daftar Lucky Draw
                     </p>
                     <div id="qrReader" style="width: 300px; height: 300px; margin: 0 auto; border: 2px solid var(--primary-500); border-radius: var(--radius-lg);"></div>
                 </div>
@@ -2190,23 +2191,81 @@
                     // Try multiple formats
                     let participantData = null;
                     
-                    // Format 1: JSON object
+                    // Format 1: Google Form / Attendance QR (JSON with various fields)
                     try {
                         const data = JSON.parse(decodedText);
-                        if (data.name) {
+                        if (data.name || data.nama || data.full_name || data.participant_name) {
                             participantData = {
-                                name: data.name,
-                                position: data.position || data.jawatan || '',
-                                district: data.district || data.daerah || '',
-                                ic: data.ic || data.nric || '',
-                                phone: data.phone || data.telefon || ''
+                                name: data.name || data.nama || data.full_name || data.participant_name,
+                                position: data.position || data.jawatan || data.job_title || data.role || '',
+                                district: data.district || data.daerah || data.area || data.region || '',
+                                ic: data.ic || data.nric || data.id_number || data.identity || '',
+                                phone: data.phone || data.telefon || data.mobile || data.contact || '',
+                                email: data.email || data.emel || '',
+                                department: data.department || data.jabatan || '',
+                                attendance_id: data.attendance_id || data.id || '',
+                                registration_time: data.registration_time || data.timestamp || new Date().toISOString()
                             };
                         }
                     } catch (e) {
                         // Not JSON, try other formats
                     }
                     
-                    // Format 2: URL with parameters
+                    // Format 2: Google Form URL response
+                    if (!participantData && (decodedText.includes('forms.gle') || decodedText.includes('docs.google.com/forms'))) {
+                        try {
+                            const url = new URL(decodedText);
+                            const params = url.searchParams;
+                            
+                            // Extract from various Google Form parameter formats
+                            const possibleNameFields = ['entry.1234567890', 'name', 'nama', 'participant', 'full_name'];
+                            const possiblePositionFields = ['entry.0987654321', 'position', 'jawatan', 'job'];
+                            const possibleDistrictFields = ['entry.1122334455', 'district', 'daerah', 'area'];
+                            
+                            let name = '';
+                            let position = '';
+                            let district = '';
+                            
+                            // Try to find name
+                            for (const field of possibleNameFields) {
+                                if (params.get(field)) {
+                                    name = params.get(field);
+                                    break;
+                                }
+                            }
+                            
+                            // Try to find position
+                            for (const field of possiblePositionFields) {
+                                if (params.get(field)) {
+                                    position = params.get(field);
+                                    break;
+                                }
+                            }
+                            
+                            // Try to find district
+                            for (const field of possibleDistrictFields) {
+                                if (params.get(field)) {
+                                    district = params.get(field);
+                                    break;
+                                }
+                            }
+                            
+                            if (name) {
+                                participantData = {
+                                    name: name,
+                                    position: position,
+                                    district: district,
+                                    ic: '',
+                                    phone: '',
+                                    source: 'google_form_url'
+                                };
+                            }
+                        } catch (e) {
+                            console.log('Error parsing Google Form URL:', e);
+                        }
+                    }
+                    
+                    // Format 3: URL with parameters (general)
                     if (!participantData && decodedText.includes('?')) {
                         try {
                             const url = new URL(decodedText);
@@ -2225,7 +2284,7 @@
                         }
                     }
                     
-                    // Format 3: Pipe-separated values (Name|Position|District|IC|Phone)
+                    // Format 4: Pipe-separated values (Name|Position|District|IC|Phone)
                     if (!participantData && decodedText.includes('|')) {
                         const parts = decodedText.split('|');
                         if (parts.length >= 1 && parts[0].trim()) {
@@ -2239,7 +2298,7 @@
                         }
                     }
                     
-                    // Format 4: Comma-separated values
+                    // Format 5: Comma-separated values
                     if (!participantData && decodedText.includes(',')) {
                         const parts = decodedText.split(',');
                         if (parts.length >= 1 && parts[0].trim()) {
@@ -2253,14 +2312,29 @@
                         }
                     }
                     
-                    // Format 5: Plain text name
+                    // Format 6: Attendance system format (special format for event attendance)
+                    if (!participantData && (decodedText.includes('attendance:') || decodedText.includes('kehadiran:'))) {
+                        const cleanText = decodedText.replace('attendance:', '').replace('kehadiran:', '').trim();
+                        const parts = cleanText.split('|');
+                        if (parts.length >= 1 && parts[0].trim()) {
+                            participantData = {
+                                name: parts[0].trim(),
+                                position: parts[1] ? parts[1].trim() : 'Peserta',
+                                district: parts[2] ? parts[2].trim() : 'JPV Perak',
+                                attendance_verified: true,
+                                source: 'attendance_system'
+                            };
+                        }
+                    }
+                    
+                    // Format 7: Plain text name
                     if (!participantData) {
                         const name = decodedText.trim();
                         if (name && name.length > 1) {
                             participantData = {
                                 name: name,
-                                position: '',
-                                district: '',
+                                position: 'Peserta',
+                                district: 'JPV Perak',
                                 ic: '',
                                 phone: ''
                             };
@@ -2270,12 +2344,12 @@
                     if (participantData && participantData.name) {
                         this.registerFromQR(participantData);
                     } else {
-                        NotificationSystem.show('⚠️ QR code tidak mengandungi maklumat nama yang sah!', 'error');
+                        NotificationSystem.show('⚠️ QR code tidak mengandungi maklumat kehadiran yang sah!', 'error');
                     }
                     
                 } catch (error) {
                     console.error('QR processing error:', error);
-                    NotificationSystem.show('❌ Gagal memproses QR code!', 'error');
+                    NotificationSystem.show('❌ Gagal memproses QR code kehadiran!', 'error');
                 }
             },
 
@@ -2287,40 +2361,60 @@
                     if (typeof p === 'string') return p === name;
                     return p.name === name;
                 })) {
-                    NotificationSystem.show('⚠️ Peserta sudah wujud dalam senarai!', 'error');
+                    NotificationSystem.show('⚠️ Peserta sudah hadir dan didaftarkan!', 'error');
                     return;
                 }
 
                 // Add participant (keep simple format for wheel compatibility)
                 AppState.participants.push(name);
                 
-                // Store detailed info separately if needed (optional enhancement)
+                // Store detailed attendance info separately
                 if (!AppState.participantDetails) {
                     AppState.participantDetails = {};
                 }
-                AppState.participantDetails[name] = participantData;
+                AppState.participantDetails[name] = {
+                    ...participantData,
+                    attendance_confirmed: true,
+                    registration_method: 'qr_attendance',
+                    qr_scan_time: new Date().toISOString()
+                };
                 
                 StateManager.updateUI();
                 StateManager.save();
                 
-                // Create success message with details
-                let successMsg = `🍓 ${name} berjaya didaftar melalui QR!`;
-                if (participantData.position) {
-                    successMsg += `\n📋 Jawatan: ${participantData.position}`;
+                // Create comprehensive success message
+                let successMsg = `🍓 ${name} berjaya didaftarkan dari QR kehadiran!`;
+                let detailsMsg = '\n✅ Status: Kehadiran Disahkan';
+                
+                if (participantData.position && participantData.position !== 'Peserta') {
+                    detailsMsg += `\n📋 Jawatan: ${participantData.position}`;
                 }
-                if (participantData.district) {
-                    successMsg += `\n📍 Daerah: ${participantData.district}`;
+                if (participantData.district && participantData.district !== 'JPV Perak') {
+                    detailsMsg += `\n📍 Daerah: ${participantData.district}`;
+                }
+                if (participantData.department) {
+                    detailsMsg += `\n🏢 Jabatan: ${participantData.department}`;
+                }
+                if (participantData.attendance_id) {
+                    detailsMsg += `\n🆔 ID Kehadiran: ${participantData.attendance_id}`;
                 }
                 
-                NotificationSystem.show(successMsg, 'success');
+                successMsg += detailsMsg;
+                
+                NotificationSystem.show(successMsg, 'success', 5000);
                 AudioManager.play('win');
                 AnimationSystem.createConfetti();
                 this.closeQR();
                 
+                // Show additional confirmation
+                setTimeout(() => {
+                    NotificationSystem.show(`🎰 ${name} layak untuk Lucky Draw Strawberry!`, 'success');
+                }, 2000);
+                
                 // Auto redirect to participants page to show the new registration
                 setTimeout(() => {
                     NavigationSystem.showPage('participants');
-                }, 2000);
+                }, 4000);
             }
         };
 
