@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ms">
 <head>
@@ -26,7 +25,7 @@
             --primary-700: #b91c1c;
             --primary-800: #991b1b;
             --primary-900: #7f1d1d;
-            
+
             --accent-50: #fffbeb;
             --accent-100: #fef3c7;
             --accent-200: #fde68a;
@@ -37,10 +36,10 @@
             --accent-700: #b45309;
             --accent-800: #92400e;
             --accent-900: #78350f;
-            
+
             --success-500: #10b981;
             --success-600: #059669;
-            
+
             --neutral-50: #fafafa;
             --neutral-100: #f5f5f5;
             --neutral-200: #e5e5e5;
@@ -51,13 +50,13 @@
             --neutral-700: #404040;
             --neutral-800: #262626;
             --neutral-900: #171717;
-            
+
             /* Glass & Materials */
             --glass-light: rgba(255, 255, 255, 0.08);
             --glass-medium: rgba(255, 255, 255, 0.12);
             --glass-strong: rgba(255, 255, 255, 0.16);
             --glass-border: rgba(255, 255, 255, 0.18);
-            
+
             /* Shadows & Effects */
             --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
             --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
@@ -65,14 +64,14 @@
             --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
             --shadow-glow: 0 0 30px rgb(239 68 68 / 0.3);
             --shadow-glow-accent: 0 0 25px rgb(245 158 11 / 0.3);
-            
+
             /* Animations */
             --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
             --transition-base: 300ms cubic-bezier(0.4, 0, 0.2, 1);
             --transition-slow: 500ms cubic-bezier(0.4, 0, 0.2, 1);
             --bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
             --elastic: cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            
+
             /* Spacing */
             --space-1: 0.25rem;
             --space-2: 0.5rem;
@@ -85,7 +84,7 @@
             --space-12: 3rem;
             --space-16: 4rem;
             --space-20: 5rem;
-            
+
             /* Borders */
             --radius-sm: 0.375rem;
             --radius-md: 0.5rem;
@@ -918,12 +917,6 @@
                 <button class="nav-button" onclick="showPage('participants')" id="nav-participants">
                     👥 Peserta
                 </button>
-                <button class="nav-button" onclick="showPage('wheel')" id="nav-wheel">
-                    🎰 Lucky Draw
-                </button>
-                <button class="nav-button" onclick="showPage('winners')" id="nav-winners">
-                    🏆 Pemenang
-                </button>
                 <button class="nav-button" onclick="showAdminLogin()" id="nav-admin">
                     🔐 Admin
                 </button>
@@ -942,7 +935,7 @@
                         <strong>📅 19-21 Ogos 2025 | 📍 Cameron Highlands</strong>
                     </p>
 
-                    
+
                 </div>
             </div>
 
@@ -1028,52 +1021,6 @@
                 </div>
             </div>
 
-            <!-- Quick Access Panel -->
-            <div class="card">
-                <h3 class="text-accent mb-8" style="font-size: 2rem; font-weight: 700; text-align: center;">
-                    🎯 Akses Pantas
-                </h3>
-                <div class="grid grid-2">
-                    <!-- Participant Registration -->
-                    <div class="card" onclick="showRegistrationModal()" style="cursor: pointer; transition: var(--transition-base);">
-                        <div style="text-align: center;">
-                            <div style="font-size: 4rem; margin-bottom: var(--space-4);">📝</div>
-                            <h4 style="font-size: 1.5rem; font-weight: 700; margin-bottom: var(--space-4); color: var(--primary-400);">
-                                DAFTAR PESERTA
-                            </h4>
-                            <p style="color: var(--neutral-300); margin-bottom: var(--space-6);">
-                                Daftar untuk menyertai cabutan bertuah
-                            </p>
-                            <div class="btn btn-accent btn-large" style="pointer-events: none;">
-                                📝 Daftar Sekarang
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- QR Code Scanner -->
-                    <div class="card" onclick="showQRModal()" style="cursor: pointer; transition: var(--transition-base);">
-                        <div style="text-align: center;">
-                            <div style="font-size: 4rem; margin-bottom: var(--space-4);">📱</div>
-                            <h4 style="font-size: 1.5rem; font-weight: 700; margin-bottom: var(--space-4); color: var(--success-500);">
-                                IMBAS QR PENDAFTARAN
-                            </h4>
-                            <p style="color: var(--neutral-300); margin-bottom: var(--space-4);">
-                                Imbas QR Code kehadiran untuk Lucky Draw
-                            </p>
-                            <div style="font-size: 0.9rem; color: var(--neutral-400); margin-bottom: var(--space-6);">
-                                🍓 QR Code Kehadiran Rasmi<br>
-                                ✅ Data Google Form<br>
-                                ✅ Import terus ke Lucky Draw<br>
-                                ✅ Nama & maklumat lengkap
-                            </div>
-                            <div class="btn btn-secondary btn-large" style="pointer-events: none;">
-                                📱 Imbas QR Kehadiran
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
             <!-- Rewards & Prizes -->
             <div class="card">
                 <h3 class="text-primary mb-8" style="font-size: 2rem; font-weight: 700; text-align: center;">
@@ -1154,7 +1101,7 @@
                 </div>
             </div>
 
-            
+
 
             <!-- Admin Section -->
             <div id="adminSection" class="card" style="display: none; border: 2px solid var(--accent-500); background: var(--glass-strong);">
@@ -1409,11 +1356,11 @@
 
     <!-- Audio Elements -->
     <audio id="spinSound" preload="auto">
-        <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1" type="audio/wav">
+        <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1" type="audio/wav">
     </audio>
 
     <audio id="winSound" preload="auto">
-        <source src="data:audio/wav;base64,UklGRnMJAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YU8JAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1" type="audio/wav">
+        <source src="data:audio/wav;base64,UklGRnMJAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YU8JAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSYEJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmweBDqN1" type="audio/wav">
     </audio>
 
     <script>
@@ -1466,7 +1413,7 @@
 
             play(soundName) {
                 if (!AppState.animationSettings.enableSounds) return;
-                
+
                 try {
                     const sound = this.sounds[soundName];
                     if (sound) {
@@ -1497,13 +1444,13 @@
                 if (!AppState.animationSettings.enableParticles) return;
 
                 const container = DOM.select('#floatingElements');
-                
+
                 const createElement = () => {
                     const element = DOM.create('div', 'floating-element');
                     const size = Math.random() * 20 + 10;
                     const left = Math.random() * 100;
                     const duration = Math.random() * 10 + 10;
-                    
+
                     element.style.cssText = `
                         width: ${size}px;
                         height: ${size}px;
@@ -1511,9 +1458,9 @@
                         animation-duration: ${duration}s;
                         animation-delay: ${Math.random() * 5}s;
                     `;
-                    
+
                     container.appendChild(element);
-                    
+
                     setTimeout(() => element.remove(), duration * 1000);
                 };
 
@@ -1588,7 +1535,7 @@
                 DOM.selectAll('.toast').forEach(toast => toast.remove());
 
                 const toast = DOM.create('div', 'toast', message);
-                
+
                 // Add type-specific styling
                 if (type === 'success') {
                     toast.style.borderColor = 'var(--success-500)';
@@ -1636,7 +1583,7 @@
 
                 // Update participant list
                 this.updateParticipantList();
-                
+
                 // Update winners list
                 this.updateWinnersList();
 
@@ -1648,7 +1595,7 @@
 
             updateParticipantList() {
                 const container = DOM.select('#participantList');
-                
+
                 if (AppState.participants.length === 0) {
                     container.innerHTML = `
                         <div class="text-center text-muted" style="padding: var(--space-12);">
@@ -1674,7 +1621,7 @@
 
             updateWinnersList() {
                 const container = DOM.select('#winnersList');
-                
+
                 if (AppState.winners.length === 0) {
                     container.innerHTML = `
                         <div class="text-center text-muted" style="padding: var(--space-12);">
@@ -1914,7 +1861,7 @@
                 const animateSpin = () => {
                     const elapsed = Date.now() - startTime;
                     const progress = Math.min(elapsed / spinDuration, 1);
-                    
+
                     // Easing function for realistic deceleration
                     const easeOut = 1 - Math.pow(1 - progress, 3);
                     this.rotation = startRotation + totalRotation * easeOut;
@@ -1938,7 +1885,7 @@
                 const segmentAngle = (2 * Math.PI) / AppState.participants.length;
                 const normalizedRotation = (this.rotation % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI);
                 const winnerIndex = Math.floor((2 * Math.PI - normalizedRotation) / segmentAngle) % AppState.participants.length;
-                
+
                 const winner = AppState.participants[winnerIndex];
                 const category = DOM.select('#prizeCategory').value;
 
@@ -1962,7 +1909,7 @@
                 AppState.spinning = false;
                 const spinButton = DOM.select('#spinButton');
                 const indicator = DOM.select('#spinningIndicator');
-                
+
                 spinButton.disabled = false;
                 spinButton.innerHTML = '🎰 PUTAR RODA BERTUAH! 🍓';
                 indicator.style.display = 'none';
@@ -1979,7 +1926,7 @@
                 DOM.select('#winnerName').textContent = name;
                 DOM.select('#winnerCategory').textContent = category;
                 DOM.select('#winnerModal').classList.add('show');
-                
+
                 // Create confetti
                 AnimationSystem.createConfetti();
 
@@ -2147,7 +2094,7 @@
                             fps: 10,
                             qrbox: { width: 250, height: 250 }
                         });
-                        
+
                         this.qrScanner.render(
                             (decodedText) => this.onQRScanSuccess(decodedText),
                             (error) => console.log('QR scan error:', error)
@@ -2163,11 +2110,11 @@
 
             onQRScanSuccess(decodedText) {
                 console.log('QR Code detected:', decodedText);
-                
+
                 try {
                     // Try multiple formats
                     let participantData = null;
-                    
+
                     // Format 1: Google Form / Attendance QR (JSON with various fields)
                     try {
                         const data = JSON.parse(decodedText);
@@ -2187,22 +2134,22 @@
                     } catch (e) {
                         // Not JSON, try other formats
                     }
-                    
+
                     // Format 2: Google Form URL response
                     if (!participantData && (decodedText.includes('forms.gle') || decodedText.includes('docs.google.com/forms'))) {
                         try {
                             const url = new URL(decodedText);
                             const params = url.searchParams;
-                            
+
                             // Extract from various Google Form parameter formats
                             const possibleNameFields = ['entry.1234567890', 'name', 'nama', 'participant', 'full_name'];
                             const possiblePositionFields = ['entry.0987654321', 'position', 'jawatan', 'job'];
                             const possibleDistrictFields = ['entry.1122334455', 'district', 'daerah', 'area'];
-                            
+
                             let name = '';
                             let position = '';
                             let district = '';
-                            
+
                             // Try to find name
                             for (const field of possibleNameFields) {
                                 if (params.get(field)) {
@@ -2210,7 +2157,7 @@
                                     break;
                                 }
                             }
-                            
+
                             // Try to find position
                             for (const field of possiblePositionFields) {
                                 if (params.get(field)) {
@@ -2218,7 +2165,7 @@
                                     break;
                                 }
                             }
-                            
+
                             // Try to find district
                             for (const field of possibleDistrictFields) {
                                 if (params.get(field)) {
@@ -2226,7 +2173,7 @@
                                     break;
                                 }
                             }
-                            
+
                             if (name) {
                                 participantData = {
                                     name: name,
@@ -2241,7 +2188,7 @@
                             console.log('Error parsing Google Form URL:', e);
                         }
                     }
-                    
+
                     // Format 3: URL with parameters (general)
                     if (!participantData && decodedText.includes('?')) {
                         try {
@@ -2260,7 +2207,7 @@
                             // Not a valid URL
                         }
                     }
-                    
+
                     // Format 4: Pipe-separated values (Name|Position|District|IC|Phone)
                     if (!participantData && decodedText.includes('|')) {
                         const parts = decodedText.split('|');
@@ -2274,7 +2221,7 @@
                             };
                         }
                     }
-                    
+
                     // Format 5: Comma-separated values
                     if (!participantData && decodedText.includes(',')) {
                         const parts = decodedText.split(',');
@@ -2288,7 +2235,7 @@
                             };
                         }
                     }
-                    
+
                     // Format 6: Attendance system format (special format for event attendance)
                     if (!participantData && (decodedText.includes('attendance:') || decodedText.includes('kehadiran:'))) {
                         const cleanText = decodedText.replace('attendance:', '').replace('kehadiran:', '').trim();
@@ -2303,7 +2250,7 @@
                             };
                         }
                     }
-                    
+
                     // Format 7: Plain text name
                     if (!participantData) {
                         const name = decodedText.trim();
@@ -2317,13 +2264,13 @@
                             };
                         }
                     }
-                    
+
                     if (participantData && participantData.name) {
                         this.registerFromQR(participantData);
                     } else {
                         NotificationSystem.show('⚠️ QR code tidak mengandungi maklumat kehadiran yang sah!', 'error');
                     }
-                    
+
                 } catch (error) {
                     console.error('QR processing error:', error);
                     NotificationSystem.show('❌ Gagal memproses QR code kehadiran!', 'error');
@@ -2332,7 +2279,7 @@
 
             registerFromQR(participantData) {
                 const name = participantData.name;
-                
+
                 // Check if participant already exists
                 if (AppState.participants.some(p => {
                     if (typeof p === 'string') return p === name;
@@ -2344,7 +2291,7 @@
 
                 // Add participant (keep simple format for wheel compatibility)
                 AppState.participants.push(name);
-                
+
                 // Store detailed attendance info separately
                 if (!AppState.participantDetails) {
                     AppState.participantDetails = {};
@@ -2355,14 +2302,14 @@
                     registration_method: 'qr_attendance',
                     qr_scan_time: new Date().toISOString()
                 };
-                
+
                 StateManager.updateUI();
                 StateManager.save();
-                
+
                 // Create comprehensive success message
                 let successMsg = `🍓 ${name} berjaya didaftarkan dari QR kehadiran!`;
                 let detailsMsg = '\n✅ Status: Kehadiran Disahkan';
-                
+
                 if (participantData.position && participantData.position !== 'Peserta') {
                     detailsMsg += `\n📋 Jawatan: ${participantData.position}`;
                 }
@@ -2375,19 +2322,19 @@
                 if (participantData.attendance_id) {
                     detailsMsg += `\n🆔 ID Kehadiran: ${participantData.attendance_id}`;
                 }
-                
+
                 successMsg += detailsMsg;
-                
+
                 NotificationSystem.show(successMsg, 'success', 5000);
                 AudioManager.play('win');
                 AnimationSystem.createConfetti();
                 this.closeQR();
-                
+
                 // Show additional confirmation
                 setTimeout(() => {
                     NotificationSystem.show(`🎰 ${name} layak untuk Lucky Draw Strawberry!`, 'success');
                 }, 2000);
-                
+
                 // Auto redirect to participants page to show the new registration
                 setTimeout(() => {
                     NavigationSystem.showPage('participants');
@@ -2424,7 +2371,7 @@
                 AppState.participants.push(name); // Keep simple for wheel compatibility
                 StateManager.updateUI();
                 StateManager.save();
-                
+
                 NotificationSystem.show(`🍓 ${name} berjaya didaftar!`, 'success');
                 AudioManager.play('win');
                 AnimationSystem.createConfetti();
@@ -2450,7 +2397,7 @@
                             timestamp: new Date().toISOString(),
                             type: 'participant_registration'
                         }),
-                        url: `https://minikonvensyen2025.replit.app/?action=register&name=${encodeURIComponent(name)}&event=ppv_jpv_perak`,
+                        url: `https://minikonvensyen2025.replit.app/?action=register&name=${encodeURIComponent(name)}&event=ppv_perak`,
                         simple: name,
                         structured: `${name}|Peserta|JPV Perak|${new Date().toLocaleDateString('ms-MY')}`
                     };
@@ -2469,7 +2416,7 @@
                             <h4 style="margin-bottom: var(--space-6); text-align: center; color: var(--primary-400);">
                                 📱 QR Code untuk: <span style="color: var(--accent-400);">${name}</span>
                             </h4>
-                            
+
                             <div class="grid grid-2" style="gap: var(--space-4); margin-bottom: var(--space-6);">
                                 <div style="text-align: center;">
                                     <h5 style="margin-bottom: var(--space-3); color: var(--success-500);">📋 Format JSON (Disyorkan)</h5>
@@ -2481,7 +2428,7 @@
                                         ${qrDataFormats.json}
                                     </div>
                                 </div>
-                                
+
                                 <div style="text-align: center;">
                                     <h5 style="margin-bottom: var(--space-3); color: var(--primary-500);">🔗 Format URL</h5>
                                     <img src="${qrUrls.url}" 
@@ -2493,7 +2440,7 @@
                                     </div>
                                 </div>
                             </div>
-                            
+
                             <div style="text-align: center; margin-bottom: var(--space-4);">
                                 <button class="btn btn-secondary" onclick="QRCodeManager.downloadQR('${qrUrls.json}', '${name}')">
                                     📥 Muat Turun QR
@@ -2502,7 +2449,7 @@
                                     📤 Kongsi QR
                                 </button>
                             </div>
-                            
+
                             <div style="background: var(--glass-light); padding: var(--space-4); border-radius: var(--radius-md); border-left: 4px solid var(--accent-500);">
                                 <h6 style="color: var(--accent-400); margin-bottom: var(--space-2);">💡 Panduan Penggunaan:</h6>
                                 <ul style="color: var(--neutral-300); font-size: 0.9rem; margin: 0; padding-left: var(--space-4);">
