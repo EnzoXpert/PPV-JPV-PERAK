@@ -884,6 +884,7 @@
 
     <!-- External Libraries -->
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="https://unpkg.com/html5-qrcode@2.3.8/minified/html5-qrcode.min.js"></script>
 </head>
 <body>
     <!-- Premium Animated Background -->
@@ -929,14 +930,12 @@
 
         <!-- Home Page -->
         <main id="home" class="page active">
+            <!-- Program Header -->
             <div class="card">
                 <div class="text-center">
-                    <h2 class="text-primary mb-8" style="font-size: 2.5rem; font-weight: 700;">
-                        🍓 Selamat Datang ke Cabutan Bertuah Premium! 🍓
+                    <h2 class="text-primary mb-6" style="font-size: 2.5rem; font-weight: 700;">
+                        🍓 Mini Konvensyen PPV JPV PERAK 2025 🍓
                     </h2>
-                    <p class="mb-6" style="font-size: 1.2rem; color: var(--neutral-300);">
-                        Mini Konvensyen Program Pengembangan Veterinar JPV Perak
-                    </p>
                     <p class="text-accent mb-8" style="font-size: 1.4rem; font-weight: 600;">
                         <strong>📅 19-21 Ogos 2025 | 📍 Cameron Highlands</strong>
                     </p>
@@ -965,59 +964,221 @@
                             </div>
                         </div>
                     </div>
+                </div>
+            </div>
 
-                    <!-- Enhanced Statistics -->
-                    <div class="stats-grid">
-                        <div class="stat-card">
-                            <div class="stat-number" id="totalParticipants">0</div>
-                            <div class="stat-label">👥 Peserta</div>
+            <!-- Program Agenda -->
+            <div class="card">
+                <h3 class="text-primary mb-8" style="font-size: 2rem; font-weight: 700; text-align: center;">
+                    📅 Agenda Program
+                </h3>
+                <div class="grid grid-3">
+                    <div class="card" style="background: linear-gradient(135deg, var(--primary-600), var(--primary-500));">
+                        <div style="text-align: center;">
+                            <div style="font-size: 3rem; margin-bottom: var(--space-4);">📅</div>
+                            <h4 style="font-size: 1.4rem; font-weight: 700; margin-bottom: var(--space-4);">
+                                HARI 1 - 19 OGOS
+                            </h4>
+                            <div style="text-align: left;">
+                                <p style="margin: var(--space-2) 0;"><strong>09:00</strong> - Pendaftaran & Sarapan</p>
+                                <p style="margin: var(--space-2) 0;"><strong>10:00</strong> - Ucapan Alu-Aluan</p>
+                                <p style="margin: var(--space-2) 0;"><strong>11:00</strong> - Pengenalan Konsep Perniagaan</p>
+                                <p style="margin: var(--space-2) 0;"><strong>12:30</strong> - Makan Tengahari</p>
+                                <p style="margin: var(--space-2) 0;"><strong>14:00</strong> - Workshop Rancangan Perniagaan</p>
+                                <p style="margin: var(--space-2) 0;"><strong>17:00</strong> - Aktiviti Santai</p>
+                            </div>
                         </div>
-                        <div class="stat-card">
-                            <div class="stat-number" id="totalWinners">0</div>
-                            <div class="stat-label">🏆 Pemenang</div>
+                    </div>
+                    <div class="card" style="background: linear-gradient(135deg, var(--success-600), var(--success-500));">
+                        <div style="text-align: center;">
+                            <div style="font-size: 3rem; margin-bottom: var(--space-4);">🏆</div>
+                            <h4 style="font-size: 1.4rem; font-weight: 700; margin-bottom: var(--space-4);">
+                                HARI 2 - 20 OGOS
+                            </h4>
+                            <div style="text-align: left;">
+                                <p style="margin: var(--space-2) 0;"><strong>08:00</strong> - Sarapan</p>
+                                <p style="margin: var(--space-2) 0;"><strong>09:00</strong> - Mini Konvensyen</p>
+                                <p style="margin: var(--space-2) 0;"><strong>10:30</strong> - Pembentangan Success Story</p>
+                                <p style="margin: var(--space-2) 0;"><strong>12:30</strong> - Makan Tengahari</p>
+                                <p style="margin: var(--space-2) 0;"><strong>14:00</strong> - Penilaian Pembimbing</p>
+                                <p style="margin: var(--space-2) 0;"><strong>16:00</strong> - Aktiviti Kumpulan</p>
+                            </div>
                         </div>
-                        <div class="stat-card">
-                            <div class="stat-number" id="remainingParticipants">0</div>
-                            <div class="stat-label">⏳ Baki</div>
+                    </div>
+                    <div class="card" style="background: linear-gradient(135deg, var(--accent-600), var(--accent-500)); color: var(--neutral-900);">
+                        <div style="text-align: center;">
+                            <div style="font-size: 3rem; margin-bottom: var(--space-4);">🍓</div>
+                            <h4 style="font-size: 1.4rem; font-weight: 700; margin-bottom: var(--space-4);">
+                                HARI 3 - 21 OGOS
+                            </h4>
+                            <div style="text-align: left;">
+                                <p style="margin: var(--space-2) 0;"><strong>08:00</strong> - Sarapan</p>
+                                <p style="margin: var(--space-2) 0;"><strong>09:00</strong> - Sesi Feedback</p>
+                                <p style="margin: var(--space-2) 0;"><strong>10:30</strong> - Pengumuman Keputusan</p>
+                                <p style="margin: var(--space-2) 0;"><strong>11:45</strong> - <strong>🍓 LUCKY DRAW STRAWBERRY!</strong></p>
+                                <p style="margin: var(--space-2) 0;"><strong>12:30</strong> - Majlis Penutup</p>
+                                <p style="margin: var(--space-2) 0;"><strong>13:00</strong> - Makan Tengahari & Berlepas</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Access Panel -->
+            <div class="card">
+                <h3 class="text-accent mb-8" style="font-size: 2rem; font-weight: 700; text-align: center;">
+                    🎯 Akses Pantas
+                </h3>
+                <div class="grid grid-2">
+                    <!-- Participant Registration -->
+                    <div class="card" onclick="showRegistrationModal()" style="cursor: pointer; transition: var(--transition-base);">
+                        <div style="text-align: center;">
+                            <div style="font-size: 4rem; margin-bottom: var(--space-4);">📝</div>
+                            <h4 style="font-size: 1.5rem; font-weight: 700; margin-bottom: var(--space-4); color: var(--primary-400);">
+                                DAFTAR PESERTA
+                            </h4>
+                            <p style="color: var(--neutral-300); margin-bottom: var(--space-6);">
+                                Daftar untuk menyertai cabutan bertuah
+                            </p>
+                            <div class="btn btn-accent btn-large" style="pointer-events: none;">
+                                📝 Daftar Sekarang
+                            </div>
                         </div>
                     </div>
 
-                    <!-- Prize Information -->
-                    <div class="card">
-                        <h3 class="text-accent mb-6" style="font-size: 2rem; font-weight: 700;">
-                            🏆 Hadiah Menarik Menanti!
-                        </h3>
-                        <div class="grid grid-2">
-                            <div class="card">
-                                <h4 class="text-primary mb-4" style="font-size: 1.3rem; font-weight: 600;">
-                                    🏆 Success Story Terbaik
-                                </h4>
-                                <p style="font-size: 1.1rem; margin-bottom: 0.5rem;">🥇 Johan: RM250</p>
-                                <p style="font-size: 1.1rem; margin-bottom: 0.5rem;">🥈 Naib Johan: RM200</p>
-                                <p style="font-size: 1.1rem;">🥉 Ketiga: RM150</p>
-                            </div>
-                            <div class="card">
-                                <h4 class="text-accent mb-4" style="font-size: 1.3rem; font-weight: 600;">
-                                    👨‍🏫 Peg. Pembimbing Terbaik
-                                </h4>
-                                <p style="font-size: 1.1rem; margin-bottom: 0.5rem;">🥇 Johan: RM250</p>
-                                <p style="font-size: 1.1rem; margin-bottom: 0.5rem;">🥈 Naib Johan: RM200</p>
-                                <p style="font-size: 1.1rem;">🥉 Ketiga: RM150</p>
+                    <!-- QR Code Scanner -->
+                    <div class="card" onclick="showQRModal()" style="cursor: pointer; transition: var(--transition-base);">
+                        <div style="text-align: center;">
+                            <div style="font-size: 4rem; margin-bottom: var(--space-4);">📱</div>
+                            <h4 style="font-size: 1.5rem; font-weight: 700; margin-bottom: var(--space-4); color: var(--success-500);">
+                                IMBAS QR CODE
+                            </h4>
+                            <p style="color: var(--neutral-300); margin-bottom: var(--space-6);">
+                                Pendaftaran pantas dengan QR Code
+                            </p>
+                            <div class="btn btn-secondary btn-large" style="pointer-events: none;">
+                                📱 Imbas QR
                             </div>
                         </div>
-                        <p class="text-center mt-6" style="font-size: 1.2rem; color: var(--accent-400);">
-                            🍓 Plus cabutan bertuah strawberry dengan hadiah menarik lain!
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rewards & Prizes -->
+            <div class="card">
+                <h3 class="text-primary mb-8" style="font-size: 2rem; font-weight: 700; text-align: center;">
+                    🎁 Hadiah & Ganjaran
+                </h3>
+                <div class="grid grid-2">
+                    <div class="card" style="background: linear-gradient(135deg, var(--primary-600), var(--primary-500));">
+                        <div style="text-align: center;">
+                            <div style="font-size: 3rem; margin-bottom: var(--space-4);">🏆</div>
+                            <h4 style="font-size: 1.4rem; font-weight: 700; margin-bottom: var(--space-4);">
+                                Success Story Terbaik
+                            </h4>
+                            <div style="text-align: left;">
+                                <p style="font-size: 1.2rem; margin: var(--space-3) 0;"><strong>🥇 Johan:</strong> RM250</p>
+                                <p style="font-size: 1.2rem; margin: var(--space-3) 0;"><strong>🥈 Naib Johan:</strong> RM200</p>
+                                <p style="font-size: 1.2rem; margin: var(--space-3) 0;"><strong>🥉 Ketiga:</strong> RM150</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card" style="background: linear-gradient(135deg, var(--success-600), var(--success-500));">
+                        <div style="text-align: center;">
+                            <div style="font-size: 3rem; margin-bottom: var(--space-4);">👨‍🏫</div>
+                            <h4 style="font-size: 1.4rem; font-weight: 700; margin-bottom: var(--space-4);">
+                                Peg. Pembimbing Terbaik
+                            </h4>
+                            <div style="text-align: left;">
+                                <p style="font-size: 1.2rem; margin: var(--space-3) 0;"><strong>🥇 Johan:</strong> RM250</p>
+                                <p style="font-size: 1.2rem; margin: var(--space-3) 0;"><strong>🥈 Naib Johan:</strong> RM200</p>
+                                <p style="font-size: 1.2rem; margin: var(--space-3) 0;"><strong>🥉 Ketiga:</strong> RM150</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card mt-6" style="background: linear-gradient(135deg, var(--accent-600), var(--accent-500)); color: var(--neutral-900);">
+                    <div style="text-align: center;">
+                        <div style="font-size: 4rem; margin-bottom: var(--space-4);">🍓</div>
+                        <h4 style="font-size: 1.6rem; font-weight: 700; margin-bottom: var(--space-4);">
+                            Lucky Draw Strawberry Special
+                        </h4>
+                        <p style="font-size: 1.2rem; font-weight: 600;">
+                            Peluang untuk semua peserta memenangi hadiah menarik dan voucher eksklusif!
                         </p>
                     </div>
+                </div>
+            </div>
 
-                    <div class="grid grid-2 mt-8">
-                        <button class="btn btn-accent btn-large" onclick="showPage('participants')">
-                            🎯 Mula Sekarang
-                        </button>
-                        <button class="btn btn-secondary btn-large" onclick="loadSampleData()">
-                            📝 Data Contoh
-                        </button>
+            <!-- Live Statistics -->
+            <div class="card">
+                <h3 class="text-accent mb-8" style="font-size: 2rem; font-weight: 700; text-align: center;">
+                    📊 Statistik Langsung
+                </h3>
+                <div class="stats-grid">
+                    <div class="stat-card" onclick="showPage('participants')" style="cursor: pointer;">
+                        <div class="stat-number" id="totalParticipants">0</div>
+                        <div class="stat-label">👥 Peserta Berdaftar</div>
                     </div>
+                    <div class="stat-card" onclick="showPage('winners')" style="cursor: pointer;">
+                        <div class="stat-number" id="totalWinners">0</div>
+                        <div class="stat-label">🏆 Pemenang</div>
+                    </div>
+                    <div class="stat-card" onclick="showPage('wheel')" style="cursor: pointer;">
+                        <div class="stat-number" id="remainingParticipants">0</div>
+                        <div class="stat-label">⏳ Baki Peserta</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">7</div>
+                        <div class="stat-label">🎁 Kategori Hadiah</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Action Buttons -->
+            <div class="card">
+                <div class="grid grid-2">
+                    <button class="btn btn-accent btn-large" onclick="showPage('wheel')" style="font-size: 1.3rem; padding: var(--space-6) var(--space-8);">
+                        🎰 Lucky Draw Strawberry
+                    </button>
+                    <button class="btn btn-secondary btn-large" onclick="loadSampleData()" style="font-size: 1.3rem; padding: var(--space-6) var(--space-8);">
+                        📝 Muat Data Contoh
+                    </button>
+                </div>
+            </div>
+
+            <!-- Admin Section -->
+            <div id="adminSection" class="card" style="display: none; border: 2px solid var(--accent-500); background: var(--glass-strong);">
+                <h3 class="text-accent mb-8" style="font-size: 2rem; font-weight: 700; text-align: center;">
+                    🔐 Panel Kawalan Admin
+                </h3>
+                <div class="grid grid-3">
+                    <div class="card" onclick="showPage('participants')" style="cursor: pointer; background: linear-gradient(135deg, var(--primary-600), var(--primary-500));">
+                        <div style="text-align: center;">
+                            <div style="font-size: 2.5rem; margin-bottom: var(--space-3);">👥</div>
+                            <h5 style="font-weight: 600;">Urus Peserta</h5>
+                        </div>
+                    </div>
+                    <div class="card" onclick="showPage('wheel')" style="cursor: pointer; background: linear-gradient(135deg, var(--success-600), var(--success-500));">
+                        <div style="text-align: center;">
+                            <div style="font-size: 2.5rem; margin-bottom: var(--space-3);">🎰</div>
+                            <h5 style="font-weight: 600;">Kawalan Lucky Draw</h5>
+                        </div>
+                    </div>
+                    <div class="card" onclick="showPage('winners')" style="cursor: pointer; background: linear-gradient(135deg, var(--accent-600), var(--accent-500)); color: var(--neutral-900);">
+                        <div style="text-align: center;">
+                            <div style="font-size: 2.5rem; margin-bottom: var(--space-3);">🏆</div>
+                            <h5 style="font-weight: 600;">Senarai Pemenang</h5>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid grid-2 mt-6">
+                    <button class="btn btn-large" onclick="exportAllData()" style="background: linear-gradient(135deg, var(--primary-600), var(--primary-500));">
+                        📊 Export Semua Data
+                    </button>
+                    <button class="btn btn-large" onclick="resetAllData()" style="background: linear-gradient(135deg, #dc2626, #b91c1c);">
+                        🗑️ Reset Sistem
+                    </button>
                 </div>
             </div>
         </main>
@@ -1150,6 +1311,81 @@
             <div style="font-size: 4rem; margin: var(--space-8) 0;">🏆✨🏆</div>
             <button class="btn btn-accent btn-large" onclick="closeWinnerModal()">
                 ✨ Tamat Celebration!
+            </button>
+        </div>
+    </div>
+
+    <!-- Registration Modal -->
+    <div id="registrationModal" class="modal">
+        <div class="modal-content">
+            <div style="font-size: 4rem; margin-bottom: var(--space-6);">📝</div>
+            <h2 class="text-primary mb-8" style="font-size: 2rem; font-weight: 700;">
+                Pendaftaran Peserta
+            </h2>
+            <div style="text-align: left; max-width: 500px;">
+                <div class="mb-6">
+                    <label style="display: block; margin-bottom: var(--space-2); font-weight: 600;">Nama Penuh:</label>
+                    <input type="text" id="regName" class="input" placeholder="🍓 Masukkan nama penuh anda..." style="font-size: 1.1rem;">
+                </div>
+                <div class="mb-6">
+                    <label style="display: block; margin-bottom: var(--space-2); font-weight: 600;">Jawatan:</label>
+                    <input type="text" id="regPosition" class="input" placeholder="Contoh: Pegawai Veterinar" style="font-size: 1.1rem;">
+                </div>
+                <div class="mb-6">
+                    <label style="display: block; margin-bottom: var(--space-2); font-weight: 600;">Daerah:</label>
+                    <select id="regDistrict" class="input" style="font-size: 1.1rem;">
+                        <option value="">Pilih Daerah</option>
+                        <option value="Ipoh">Ipoh</option>
+                        <option value="Taiping">Taiping</option>
+                        <option value="Kuala Kangsar">Kuala Kangsar</option>
+                        <option value="Teluk Intan">Teluk Intan</option>
+                        <option value="Kampar">Kampar</option>
+                        <option value="Manjung">Manjung</option>
+                        <option value="Kinta">Kinta</option>
+                        <option value="Perak Tengah">Perak Tengah</option>
+                        <option value="Hilir Perak">Hilir Perak</option>
+                        <option value="Hulu Perak">Hulu Perak</option>
+                        <option value="Kerian">Kerian</option>
+                        <option value="Batang Padang">Batang Padang</option>
+                    </select>
+                </div>
+            </div>
+            <div class="grid grid-2" style="gap: var(--space-4);">
+                <button class="btn btn-accent btn-large" onclick="registerParticipant()">
+                    ✅ Daftar
+                </button>
+                <button class="btn btn-large" onclick="closeRegistrationModal()" style="background: var(--neutral-600);">
+                    ❌ Batal
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- QR Code Modal -->
+    <div id="qrModal" class="modal">
+        <div class="modal-content">
+            <div style="font-size: 4rem; margin-bottom: var(--space-6);">📱</div>
+            <h2 class="text-primary mb-8" style="font-size: 2rem; font-weight: 700;">
+                QR Code Scanner
+            </h2>
+            <div id="qrSection">
+                <div class="mb-6" style="text-align: center;">
+                    <p style="color: var(--neutral-300); margin-bottom: var(--space-4);">
+                        Imbas QR Code untuk pendaftaran pantas
+                    </p>
+                    <div id="qrReader" style="width: 300px; height: 300px; margin: 0 auto; border: 2px solid var(--primary-500); border-radius: var(--radius-lg);"></div>
+                </div>
+                <div class="mb-6">
+                    <h4 style="margin-bottom: var(--space-4);">Atau Jana QR Code:</h4>
+                    <input type="text" id="qrNameInput" class="input mb-4" placeholder="Masukkan nama untuk jana QR..." style="font-size: 1.1rem;">
+                    <button class="btn btn-secondary" onclick="generateQRCode()" style="width: 100%;">
+                        📱 Jana QR Code
+                    </button>
+                </div>
+                <div id="qrCodeDisplay" style="text-align: center; margin-top: var(--space-6);"></div>
+            </div>
+            <button class="btn btn-large mt-6" onclick="closeQRModal()" style="background: var(--neutral-600); width: 100%;">
+                ❌ Tutup
             </button>
         </div>
     </div>
@@ -1857,6 +2093,232 @@
             }
         };
 
+        // Enhanced Modal System
+        const ModalManager = {
+            showRegistration() {
+                DOM.select('#registrationModal').classList.add('show');
+                DOM.select('#regName').focus();
+            },
+
+            closeRegistration() {
+                DOM.select('#registrationModal').classList.remove('show');
+                // Clear form
+                DOM.select('#regName').value = '';
+                DOM.select('#regPosition').value = '';
+                DOM.select('#regDistrict').value = '';
+            },
+
+            showQR() {
+                DOM.select('#qrModal').classList.add('show');
+                this.initQRScanner();
+            },
+
+            closeQR() {
+                DOM.select('#qrModal').classList.remove('show');
+                if (this.qrScanner) {
+                    this.qrScanner.clear();
+                    this.qrScanner = null;
+                }
+            },
+
+            qrScanner: null,
+
+            initQRScanner() {
+                try {
+                    if (typeof Html5QrcodeScanner !== 'undefined') {
+                        this.qrScanner = new Html5QrcodeScanner("qrReader", {
+                            fps: 10,
+                            qrbox: { width: 250, height: 250 }
+                        });
+                        
+                        this.qrScanner.render(
+                            (decodedText) => this.onQRScanSuccess(decodedText),
+                            (error) => console.log('QR scan error:', error)
+                        );
+                    } else {
+                        DOM.select('#qrReader').innerHTML = '<p style="color: var(--neutral-400); padding: var(--space-8);">QR Scanner not available</p>';
+                    }
+                } catch (error) {
+                    console.log('QR Scanner initialization failed:', error);
+                    DOM.select('#qrReader').innerHTML = '<p style="color: var(--neutral-400); padding: var(--space-8);">Camera access required</p>';
+                }
+            },
+
+            onQRScanSuccess(decodedText) {
+                try {
+                    // Try to parse as JSON first
+                    const data = JSON.parse(decodedText);
+                    if (data.name) {
+                        this.registerFromQR(data.name, data.position || '', data.district || '');
+                    }
+                } catch (error) {
+                    // If not JSON, treat as plain text name
+                    this.registerFromQR(decodedText.trim(), '', '');
+                }
+            },
+
+            registerFromQR(name, position, district) {
+                if (AppState.participants.some(p => p === name || (typeof p === 'object' && p.name === name))) {
+                    NotificationSystem.show('⚠️ Peserta sudah wujud!', 'error');
+                    return;
+                }
+
+                AppState.participants.push(name);
+                StateManager.updateUI();
+                StateManager.save();
+                NotificationSystem.show(`🍓 ${name} berjaya didaftar melalui QR!`, 'success');
+                AudioManager.play('win');
+                this.closeQR();
+            }
+        };
+
+        // Enhanced Registration System
+        const RegistrationManager = {
+            register() {
+                const name = DOM.select('#regName').value.trim();
+                const position = DOM.select('#regPosition').value.trim();
+                const district = DOM.select('#regDistrict').value;
+
+                if (!name) {
+                    NotificationSystem.show('⚠️ Sila masukkan nama!', 'error');
+                    DOM.select('#regName').focus();
+                    return;
+                }
+
+                if (AppState.participants.some(p => p === name || (typeof p === 'object' && p.name === name))) {
+                    NotificationSystem.show('⚠️ Nama sudah didaftarkan!', 'error');
+                    return;
+                }
+
+                // Create participant object with additional info
+                const participant = {
+                    name: name,
+                    position: position,
+                    district: district,
+                    registeredAt: new Date().toISOString()
+                };
+
+                AppState.participants.push(name); // Keep simple for wheel compatibility
+                StateManager.updateUI();
+                StateManager.save();
+                
+                NotificationSystem.show(`🍓 ${name} berjaya didaftar!`, 'success');
+                AudioManager.play('win');
+                AnimationSystem.createConfetti();
+                ModalManager.closeRegistration();
+            }
+        };
+
+        // Enhanced QR Code System
+        const QRCodeManager = {
+            generate() {
+                const name = DOM.select('#qrNameInput').value.trim();
+                if (!name) {
+                    NotificationSystem.show('⚠️ Sila masukkan nama!', 'error');
+                    return;
+                }
+
+                try {
+                    // Create QR data
+                    const qrData = JSON.stringify({
+                        name: name,
+                        event: 'Mini Konvensyen PPV JPV PERAK 2025',
+                        timestamp: new Date().toISOString()
+                    });
+
+                    // Generate QR code using a simple method
+                    const qrDisplay = DOM.select('#qrCodeDisplay');
+                    qrDisplay.innerHTML = `
+                        <div class="card" style="padding: var(--space-6);">
+                            <h4 style="margin-bottom: var(--space-4);">QR Code untuk: ${name}</h4>
+                            <div style="font-family: monospace; font-size: 0.8rem; word-break: break-all; background: var(--glass-light); padding: var(--space-4); border-radius: var(--radius-md);">
+                                ${qrData}
+                            </div>
+                            <p style="margin-top: var(--space-4); color: var(--neutral-400); font-size: 0.9rem;">
+                                Salin teks di atas atau gunakan QR generator luar untuk kod visual
+                            </p>
+                        </div>
+                    `;
+
+                    NotificationSystem.show('📱 QR Code dijana!', 'success');
+                } catch (error) {
+                    NotificationSystem.show('❌ Gagal jana QR Code', 'error');
+                    console.error('QR generation error:', error);
+                }
+            }
+        };
+
+        // Enhanced Admin System
+        const EnhancedAdminSystem = {
+            showAdminPanel() {
+                const adminSection = DOM.select('#adminSection');
+                if (AppState.isLoggedIn) {
+                    adminSection.style.display = 'block';
+                    adminSection.scrollIntoView({ behavior: 'smooth' });
+                } else {
+                    AdminSystem.login();
+                    if (AppState.isLoggedIn) {
+                        adminSection.style.display = 'block';
+                    }
+                }
+            },
+
+            exportAllData() {
+                if (!AppState.isLoggedIn) {
+                    NotificationSystem.show('🔐 Akses admin diperlukan!', 'error');
+                    return;
+                }
+
+                const allData = {
+                    participants: AppState.participants,
+                    winners: AppState.winners,
+                    exportDate: new Date().toISOString(),
+                    event: 'Mini Konvensyen PPV JPV PERAK 2025'
+                };
+
+                const dataStr = JSON.stringify(allData, null, 2);
+                const blob = new Blob([dataStr], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = DOM.create('a');
+                a.href = url;
+                a.download = `konvensyen_data_${new Date().toISOString().split('T')[0]}.json`;
+                a.click();
+                URL.revokeObjectURL(url);
+
+                NotificationSystem.show('📊 Semua data telah diexport!', 'success');
+            },
+
+            resetAllData() {
+                if (!AppState.isLoggedIn) {
+                    NotificationSystem.show('🔐 Akses admin diperlukan!', 'error');
+                    return;
+                }
+
+                if (confirm('🗑️ AMARAN: Ini akan memadam SEMUA data (peserta, pemenang, dll). Teruskan?')) {
+                    if (confirm('Adakah anda pasti? Tindakan ini tidak boleh dibatalkan!')) {
+                        AppState.participants = [];
+                        AppState.winners = [];
+                        StateManager.updateUI();
+                        StateManager.save();
+                        NotificationSystem.show('🗑️ Sistem telah direset!', 'success');
+                        AnimationSystem.createConfetti();
+                    }
+                }
+            }
+        };
+
+        // Update Admin System login to show panel
+        const originalAdminLogin = AdminSystem.login;
+        AdminSystem.login = function() {
+            originalAdminLogin.call(this);
+            if (AppState.isLoggedIn) {
+                setTimeout(() => {
+                    DOM.select('#adminSection').style.display = 'block';
+                    DOM.select('#adminSection').scrollIntoView({ behavior: 'smooth' });
+                }, 1000);
+            }
+        };
+
         // Global Functions for HTML onclick handlers
         window.showPage = (pageId) => NavigationSystem.showPage(pageId);
         window.showAdminLogin = () => AdminSystem.login();
@@ -1867,6 +2329,18 @@
         window.closeWinnerModal = () => ModalSystem.closeWinner();
         window.exportWinners = () => WinnerManager.export();
         window.clearWinners = () => WinnerManager.clear();
+
+        // New Modal Functions
+        window.showRegistrationModal = () => ModalManager.showRegistration();
+        window.closeRegistrationModal = () => ModalManager.closeRegistration();
+        window.registerParticipant = () => RegistrationManager.register();
+        window.showQRModal = () => ModalManager.showQR();
+        window.closeQRModal = () => ModalManager.closeQR();
+        window.generateQRCode = () => QRCodeManager.generate();
+
+        // Enhanced Admin Functions
+        window.exportAllData = () => EnhancedAdminSystem.exportAllData();
+        window.resetAllData = () => EnhancedAdminSystem.resetAllData();
 
         // Enhanced App Initialization
         document.addEventListener('DOMContentLoaded', () => {
